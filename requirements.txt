@@ -3,6 +3,6 @@ streamlit>=1.38
 torch>=2.2,<3
 transformers>=4.40,<5
 faiss-cpu>=1.7,<2
-Pillow>=10.3,<11
+Pillow>=10.3
 numpy>=1.26,<3
 requests>=2.31,<3
