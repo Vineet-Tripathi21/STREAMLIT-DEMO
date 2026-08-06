@@ -1,0 +1,1352 @@
+[
+  {
+    "id": 1,
+    "name": "Classic White Leather Sneakers",
+    "brand": "Nike",
+    "category": "Shoes",
+    "price": 89.99,
+    "description": "Clean white leather low-top sneakers with cushioned insole and rubber outsole. Perfect for everyday casual wear.",
+    "image_url": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "name": "Running Performance Shoes",
+    "brand": "Adidas",
+    "category": "Shoes",
+    "price": 129.99,
+    "description": "Lightweight mesh running shoes with responsive Boost cushioning and Continental rubber outsole for superior grip.",
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "name": "High-Top Basketball Sneakers",
+    "brand": "Jordan",
+    "category": "Shoes",
+    "price": 175.00,
+    "description": "Iconic high-top basketball shoes with Air cushioning unit, leather upper, and padded ankle collar for support.",
+    "image_url": "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "name": "Suede Desert Boots",
+    "brand": "Clarks",
+    "category": "Shoes",
+    "price": 110.00,
+    "description": "Classic desert boots in premium suede with crepe rubber sole. Timeless casual footwear for all seasons.",
+    "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 5,
+    "name": "Canvas Slip-On Sneakers",
+    "brand": "Vans",
+    "category": "Shoes",
+    "price": 55.00,
+    "description": "Classic canvas slip-on shoes with waffle rubber outsole, padded collar, and elastic side accents.",
+    "image_url": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 6,
+    "name": "Leather Oxford Dress Shoes",
+    "brand": "Cole Haan",
+    "category": "Shoes",
+    "price": 198.00,
+    "description": "Premium leather oxford shoes with Grand.OS technology for all-day comfort. Brogue detailing on toe cap.",
+    "image_url": "https://img.tatacliq.com/images/i27//658Wx734H/MP000000028209164_658Wx734H_202509052038171.jpeg"
+  },
+  {
+    "id": 7,
+    "name": "Trail Hiking Boots",
+    "brand": "Timberland",
+    "category": "Shoes",
+    "price": 165.00,
+    "description": "Waterproof hiking boots with premium leather upper, EVA midsole for shock absorption, and Vibram outsole.",
+    "image_url": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 8,
+    "name": "Minimalist Leather Sandals",
+    "brand": "Birkenstock",
+    "category": "Shoes",
+    "price": 99.95,
+    "description": "Contoured cork footbed sandals with adjustable leather straps. Anatomically designed for natural foot support.",
+    "image_url": "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 9,
+    "name": "Retro Platform Sneakers",
+    "brand": "New Balance",
+    "category": "Shoes",
+    "price": 84.99,
+    "description": "Retro-inspired chunky sneakers with suede and mesh upper. ENCAP midsole for cushioning and stability.",
+    "image_url": "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 10,
+    "name": "Knit Running Shoes",
+    "brand": "Nike",
+    "category": "Shoes",
+    "price": 119.99,
+    "description": "Flyknit upper running shoes with React foam midsole. Breathable, lightweight, and incredibly responsive.",
+    "image_url": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 11,
+    "name": "Chelsea Leather Boots",
+    "brand": "Dr. Martens",
+    "category": "Shoes",
+    "price": 150.00,
+    "description": "Smooth leather Chelsea boots with elastic side panels, pull tab, and AirWair bouncing sole.",
+    "image_url": "https://m.media-amazon.com/images/I/61Sil7KHrOL._SX500_.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Athletic Training Sneakers",
+    "brand": "Under Armour",
+    "category": "Shoes",
+    "price": 95.00,
+    "description": "Versatile training shoes with Charged Cushioning midsole, mesh upper, and rubber outsole with flex grooves.",
+    "image_url": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 13,
+    "name": "Wireless Noise-Canceling Headphones",
+    "brand": "Sony",
+    "category": "Electronics",
+    "price": 349.99,
+    "description": "Premium wireless headphones with industry-leading noise cancellation, 30-hour battery, and Hi-Res Audio support.",
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 14,
+    "name": "True Wireless Earbuds",
+    "brand": "Apple",
+    "category": "Electronics",
+    "price": 249.00,
+    "description": "Active noise cancellation earbuds with spatial audio, adaptive transparency, and MagSafe charging case.",
+    "image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 15,
+    "name": "Over-Ear Studio Headphones",
+    "brand": "Bose",
+    "category": "Electronics",
+    "price": 299.99,
+    "description": "Professional studio headphones with deep bass, clear treble, and plush memory foam ear cushions for hours of comfort.",
+    "image_url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 16,
+    "name": "Portable Bluetooth Speaker",
+    "brand": "JBL",
+    "category": "Electronics",
+    "price": 79.95,
+    "description": "Waterproof portable speaker with 12-hour battery, powerful bass, and rugged fabric design for outdoor adventures.",
+    "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 17,
+    "name": "Smartwatch Series Ultra",
+    "brand": "Apple",
+    "category": "Electronics",
+    "price": 799.00,
+    "description": "Advanced smartwatch with titanium case, always-on Retina display, GPS, and 36-hour battery life.",
+    "image_url": "https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 18,
+    "name": "Fitness Tracker Band",
+    "brand": "Fitbit",
+    "category": "Electronics",
+    "price": 99.95,
+    "description": "Slim fitness tracker with heart rate monitoring, sleep tracking, SpO2 sensor, and 7-day battery life.",
+    "image_url": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 19,
+    "name": "Mechanical Gaming Keyboard",
+    "brand": "Razer",
+    "category": "Electronics",
+    "price": 169.99,
+    "description": "RGB mechanical keyboard with clicky switches, per-key backlighting, and aircraft-grade aluminum top plate.",
+    "image_url": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 20,
+    "name": "Wireless Ergonomic Mouse",
+    "brand": "Logitech",
+    "category": "Electronics",
+    "price": 69.99,
+    "description": "Ergonomic vertical mouse with thumb rest, adjustable DPI, and Bluetooth/USB-C connectivity for all-day comfort.",
+    "image_url": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 21,
+    "name": "4K Action Camera",
+    "brand": "GoPro",
+    "category": "Electronics",
+    "price": 399.99,
+    "description": "Waterproof 4K action camera with HyperSmooth stabilization, TimeWarp, and voice control. Perfect for adventures.",
+    "image_url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 22,
+    "name": "USB-C Laptop Dock Station",
+    "brand": "Anker",
+    "category": "Electronics",
+    "price": 59.99,
+    "description": "13-in-1 USB-C hub with HDMI 4K, USB 3.0 ports, SD card reader, and 100W power delivery passthrough.",
+    "image_url": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 23,
+    "name": "Noise-Canceling Earbuds",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "price": 199.99,
+    "description": "Premium wireless earbuds with intelligent ANC, 360 Audio, and IPX7 water resistance for active lifestyles.",
+    "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 24,
+    "name": "Smart Home Speaker",
+    "brand": "Amazon",
+    "category": "Electronics",
+    "price": 49.99,
+    "description": "Voice-controlled smart speaker with premium sound, smart home hub, and built-in AI assistant for hands-free help.",
+    "image_url": "https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 25,
+    "name": "Urban Laptop Backpack",
+    "brand": "Herschel",
+    "category": "Bags",
+    "price": 79.99,
+    "description": "Stylish laptop backpack with padded 15-inch laptop sleeve, multiple organizer pockets, and water-resistant fabric.",
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 26,
+    "name": "Leather Crossbody Bag",
+    "brand": "Coach",
+    "category": "Bags",
+    "price": 295.00,
+    "description": "Refined pebble leather crossbody bag with adjustable strap, zip closure, and signature hardware details.",
+    "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 27,
+    "name": "Canvas Tote Bag",
+    "brand": "L.L.Bean",
+    "category": "Bags",
+    "price": 39.95,
+    "description": "Heavy-duty canvas tote bag with reinforced handles and open-top design. Available in multiple color trims.",
+    "image_url": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 28,
+    "name": "Travel Duffel Bag",
+    "brand": "Patagonia",
+    "category": "Bags",
+    "price": 129.00,
+    "description": "Recycled polyester duffel with padded shoulder straps, multiple external pockets, and U-shaped opening.",
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 29,
+    "name": "Mini Leather Satchel",
+    "brand": "Michael Kors",
+    "category": "Bags",
+    "price": 228.00,
+    "description": "Compact saffiano leather satchel with top handles, detachable crossbody strap, and magnetic snap closure.",
+    "image_url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 30,
+    "name": "Hiking Daypack 30L",
+    "brand": "Osprey",
+    "category": "Bags",
+    "price": 110.00,
+    "description": "Ventilated hiking backpack with AirSpeed suspension, hydration-compatible, and integrated rain cover.",
+    "image_url": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 31,
+    "name": "Quilted Chain Shoulder Bag",
+    "brand": "Kate Spade",
+    "category": "Bags",
+    "price": 349.00,
+    "description": "Elegant quilted leather shoulder bag with gold chain strap, turn-lock closure, and interior card slots.",
+    "image_url": "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 32,
+    "name": "Roll-Top Waterproof Backpack",
+    "brand": "The North Face",
+    "category": "Bags",
+    "price": 99.00,
+    "description": "Weatherproof roll-top backpack with welded seams, reflective details, and padded laptop compartment.",
+    "image_url": "https://images.unsplash.com/photo-1581605405669-fcdf81165b36?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 33,
+    "name": "Vintage Messenger Bag",
+    "brand": "Fossil",
+    "category": "Bags",
+    "price": 168.00,
+    "description": "Distressed leather messenger bag with brass hardware, multiple interior compartments, and adjustable strap.",
+    "image_url": "https://images.unsplash.com/photo-1473188588951-b56b7f040024?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 34,
+    "name": "Fanny Pack Waist Bag",
+    "brand": "Nike",
+    "category": "Bags",
+    "price": 35.00,
+    "description": "Adjustable waist bag with zip compartments, water-resistant fabric, and reflective accents for runners.",
+    "image_url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 35,
+    "name": "Weekender Travel Bag",
+    "brand": "Samsonite",
+    "category": "Bags",
+    "price": 149.99,
+    "description": "Expandable weekender with trolley sleeve, shoe compartment, and TSA-friendly laptop pocket.",
+    "image_url": "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 36,
+    "name": "Clutch Evening Bag",
+    "brand": "Ted Baker",
+    "category": "Bags",
+    "price": 159.00,
+    "description": "Satin clutch with crystal embellishment, detachable chain strap, and magnetic snap closure.",
+    "image_url": "https://images.unsplash.com/photo-1575032617751-6ddec2089882?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 37,
+    "name": "Aviator Sunglasses Gold",
+    "brand": "Ray-Ban",
+    "category": "Accessories",
+    "price": 163.00,
+    "description": "Classic aviator sunglasses with gold metal frame, green G-15 lenses, and adjustable nose pads.",
+    "image_url": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 38,
+    "name": "Wayfarer Classic Sunglasses",
+    "brand": "Ray-Ban",
+    "category": "Accessories",
+    "price": 154.00,
+    "description": "Iconic Wayfarer sunglasses with acetate frame, polarized lenses, and UV400 protection.",
+    "image_url": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 39,
+    "name": "Chronograph Dive Watch",
+    "brand": "Seiko",
+    "category": "Accessories",
+    "price": 425.00,
+    "description": "Automatic dive watch with 200m water resistance, rotating bezel, luminous hands, and stainless steel bracelet.",
+    "image_url": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 40,
+    "name": "Minimalist Dress Watch",
+    "brand": "Daniel Wellington",
+    "category": "Accessories",
+    "price": 199.00,
+    "description": "Ultra-thin dress watch with mesh strap, sapphire crystal, and Japanese quartz movement.",
+    "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 41,
+    "name": "Leather Bifold Wallet",
+    "brand": "Montblanc",
+    "category": "Accessories",
+    "price": 350.00,
+    "description": "Full-grain leather bifold wallet with 6 card slots, 2 bill compartments, and embossed logo.",
+    "image_url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 42,
+    "name": "Silk Patterned Necktie",
+    "brand": "Brooks Brothers",
+    "category": "Accessories",
+    "price": 89.50,
+    "description": "Hand-finished silk tie with micro-pattern design. Classic 3.25-inch width for modern professional style.",
+    "image_url": "https://images.unsplash.com/photo-1589756823695-278bc923a84d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 43,
+    "name": "Reversible Leather Belt",
+    "brand": "Gucci",
+    "category": "Accessories",
+    "price": 450.00,
+    "description": "Italian leather reversible belt with signature double-G buckle. Black on one side, brown on the other.",
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 44,
+    "name": "Wool Fedora Hat",
+    "brand": "Stetson",
+    "category": "Accessories",
+    "price": 79.00,
+    "description": "Crushable wool felt fedora with grosgrain ribbon band, pinched crown, and satin lining.",
+    "image_url": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 45,
+    "name": "Sterling Silver Chain Necklace",
+    "brand": "Tiffany & Co.",
+    "category": "Accessories",
+    "price": 275.00,
+    "description": "Delicate sterling silver chain necklace with lobster clasp closure. 18-inch length for versatile layering.",
+    "image_url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 46,
+    "name": "Cashmere Knit Scarf",
+    "brand": "Burberry",
+    "category": "Accessories",
+    "price": 470.00,
+    "description": "Luxurious cashmere scarf in classic check pattern. Fringe trim and 168cm length for versatile styling.",
+    "image_url": "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 47,
+    "name": "Polarized Sport Sunglasses",
+    "brand": "Oakley",
+    "category": "Accessories",
+    "price": 186.00,
+    "description": "Lightweight sport sunglasses with Prizm lenses, O-Matter frame, and Three-Point Fit for active performance.",
+    "image_url": "https://images.unsplash.com/photo-1577803645773-f96470509666?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 48,
+    "name": "Digital Sports Watch",
+    "brand": "Casio G-Shock",
+    "category": "Accessories",
+    "price": 99.00,
+    "description": "Shock-resistant digital watch with 200m water resistance, world time, stopwatch, and auto LED backlight.",
+    "image_url": "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 49,
+    "name": "Slim Fit Denim Jacket",
+    "brand": "Levi's",
+    "category": "Clothing",
+    "price": 98.00,
+    "description": "Classic trucker jacket in medium wash denim. Button front, chest pockets, and adjustable waist tabs.",
+    "image_url": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 50,
+    "name": "Puffer Down Jacket",
+    "brand": "The North Face",
+    "category": "Clothing",
+    "price": 249.00,
+    "description": "700-fill goose down puffer jacket with water-repellent finish, zip pockets, and adjustable hood.",
+    "image_url": "https://images.unsplash.com/photo-1544923246-77307dd270cb?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 51,
+    "name": "Graphic Print T-Shirt",
+    "brand": "Supreme",
+    "category": "Clothing",
+    "price": 48.00,
+    "description": "Cotton jersey t-shirt with oversized graphic print on front. Ribbed crew neck and relaxed fit.",
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 52,
+    "name": "Merino Wool Crewneck Sweater",
+    "brand": "Ralph Lauren",
+    "category": "Clothing",
+    "price": 125.00,
+    "description": "Lightweight merino wool sweater with ribbed trim. Available in solid colors for layering or standalone wear.",
+    "image_url": "https://images.unsplash.com/photo-1434389677669-e08b4cda3a79?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 53,
+    "name": "Tailored Slim Chinos",
+    "brand": "Banana Republic",
+    "category": "Clothing",
+    "price": 79.50,
+    "description": "Stretch cotton chino pants in slim fit with flat front, slant pockets, and tapered leg.",
+    "image_url": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 54,
+    "name": "Hooded Zip-Up Sweatshirt",
+    "brand": "Champion",
+    "category": "Clothing",
+    "price": 65.00,
+    "description": "Reverse weave full-zip hoodie with embroidered C logo, ribbed cuffs, and kangaroo pockets.",
+    "image_url": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 55,
+    "name": "Floral Maxi Dress",
+    "brand": "Zara",
+    "category": "Clothing",
+    "price": 69.90,
+    "description": "Flowing maxi dress with botanical floral print, V-neckline, and tiered skirt. Lined bodice.",
+    "image_url": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 56,
+    "name": "Performance Polo Shirt",
+    "brand": "Lacoste",
+    "category": "Clothing",
+    "price": 89.50,
+    "description": "Classic piqué cotton polo with signature crocodile emblem, ribbed collar, and two-button placket.",
+    "image_url": "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 57,
+    "name": "Straight Leg Blue Jeans",
+    "brand": "Levi's",
+    "category": "Clothing",
+    "price": 69.50,
+    "description": "Iconic 501 original fit jeans in medium indigo wash. Button fly, five-pocket styling.",
+    "image_url": "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 58,
+    "name": "Linen Button-Down Shirt",
+    "brand": "J.Crew",
+    "category": "Clothing",
+    "price": 79.50,
+    "description": "Lightweight linen shirt with barstow button-down collar, chest pocket, and relaxed fit.",
+    "image_url": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 59,
+    "name": "Athletic Jogger Pants",
+    "brand": "Nike",
+    "category": "Clothing",
+    "price": 70.00,
+    "description": "Tech Fleece joggers with tapered fit, zip pockets, and elasticized ankle cuffs for a modern silhouette.",
+    "image_url": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 60,
+    "name": "Wool Blend Overcoat",
+    "brand": "Hugo Boss",
+    "category": "Clothing",
+    "price": 595.00,
+    "description": "Slim-fit wool-cashmere blend overcoat with notch lapels, interior pockets, and single-breasted closure.",
+    "image_url": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 61,
+    "name": "Stainless Steel Water Bottle",
+    "brand": "Hydro Flask",
+    "category": "Home & Kitchen",
+    "price": 44.95,
+    "description": "Double-wall vacuum insulated bottle keeps drinks cold 24h or hot 12h. BPA-free, durable powder coat.",
+    "image_url": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 62,
+    "name": "Ceramic Pour-Over Coffee Maker",
+    "brand": "Chemex",
+    "category": "Home & Kitchen",
+    "price": 49.50,
+    "description": "Hourglass-shaped glass coffee maker with wood collar and rawhide tie. Brews 6 cups of clean, pure coffee.",
+    "image_url": "https://images.unsplash.com/photo-1517256673644-36ad11246d21?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 63,
+    "name": "Cast Iron Skillet 12-Inch",
+    "brand": "Lodge",
+    "category": "Home & Kitchen",
+    "price": 33.31,
+    "description": "Pre-seasoned cast iron skillet with assist handle. Unmatched heat retention for searing, baking, and frying.",
+    "image_url": "https://images.unsplash.com/photo-1585442379888-48c1bcc67919?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 64,
+    "name": "Scented Soy Candle Set",
+    "brand": "Yankee Candle",
+    "category": "Home & Kitchen",
+    "price": 27.99,
+    "description": "Hand-poured soy wax candles in artisan glass jars. Set of 3 with lavender, vanilla, and cedarwood scents.",
+    "image_url": "https://images.unsplash.com/photo-1602028915047-37269d1a73f7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 65,
+    "name": "Minimalist Desk Lamp",
+    "brand": "IKEA",
+    "category": "Home & Kitchen",
+    "price": 29.99,
+    "description": "Adjustable LED desk lamp with touch dimmer, flexible gooseneck, and USB charging port. Warm white light.",
+    "image_url": "https://images.unsplash.com/photo-1507473885765-e6ed057ab3fe?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 66,
+    "name": "Bamboo Cutting Board Set",
+    "brand": "Totally Bamboo",
+    "category": "Home & Kitchen",
+    "price": 24.99,
+    "description": "Set of 3 organic bamboo cutting boards in different sizes. Knife-friendly surface with juice groove.",
+    "image_url": "https://images.unsplash.com/photo-1594226801341-41427b4e5c22?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 67,
+    "name": "French Press Coffee Maker",
+    "brand": "Bodum",
+    "category": "Home & Kitchen",
+    "price": 34.95,
+    "description": "Borosilicate glass French press with stainless steel plunger and mesh filter. Brews 8 cups in 4 minutes.",
+    "image_url": "https://images.unsplash.com/photo-1572119865084-43c285814d63?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 68,
+    "name": "Succulent Planter Set",
+    "brand": "Costa Farms",
+    "category": "Home & Kitchen",
+    "price": 19.99,
+    "description": "Set of 4 ceramic mini planters with drainage holes in pastel colors. Perfect for succulents and herbs.",
+    "image_url": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 69,
+    "name": "Woven Throw Blanket",
+    "brand": "Pendleton",
+    "category": "Home & Kitchen",
+    "price": 149.00,
+    "description": "Pure virgin wool throw in Jacquard pattern. Made in USA. 54x72 inches with fringed edges.",
+    "image_url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 70,
+    "name": "Electric Kettle Glass",
+    "brand": "Breville",
+    "category": "Home & Kitchen",
+    "price": 79.95,
+    "description": "Variable temperature electric kettle with illuminated glass body. 5 preset heat settings for different teas.",
+    "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 71,
+    "name": "Wall Art Canvas Print",
+    "brand": "Society6",
+    "category": "Home & Kitchen",
+    "price": 59.99,
+    "description": "Gallery-wrapped canvas print with abstract geometric design. Fade-resistant inks on archival cotton canvas.",
+    "image_url": "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 72,
+    "name": "Ceramic Coffee Mug Set",
+    "brand": "Le Creuset",
+    "category": "Home & Kitchen",
+    "price": 42.00,
+    "description": "Set of 4 stoneware mugs in heritage colors. 14oz capacity with comfortable handle. Dishwasher safe.",
+    "image_url": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 73,
+    "name": "Yoga Mat Premium",
+    "brand": "Manduka",
+    "category": "Sports",
+    "price": 120.00,
+    "description": "High-density 6mm yoga mat with closed-cell surface to prevent sweat absorption. Lifetime guarantee.",
+    "image_url": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 74,
+    "name": "Resistance Bands Set",
+    "brand": "TheraBand",
+    "category": "Sports",
+    "price": 24.99,
+    "description": "Set of 5 color-coded resistance bands with progressive tension. Includes carry bag and exercise guide.",
+    "image_url": "https://m.media-amazon.com/images/I/41yDerYdpsL._SY300_SX300_QL70_FMwebp_.jpg"
+  },
+  {
+    "id": 75,
+    "name": "Adjustable Dumbbell Set",
+    "brand": "Bowflex",
+    "category": "Sports",
+    "price": 349.00,
+    "description": "Adjustable dumbbell from 5 to 52.5 lbs in 2.5 lb increments. Replaces 15 sets of weights.",
+    "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 76,
+    "name": "Running Hydration Vest",
+    "brand": "CamelBak",
+    "category": "Sports",
+    "price": 85.00,
+    "description": "Lightweight hydration vest with 1.5L reservoir, adjustable sternum straps, and ventilated back panel.",
+    "image_url": "https://m.media-amazon.com/images/I/414W6OZa46L._SY300_SX300_QL70_FMwebp_.jpg"
+  },
+  {
+    "id": 77,
+    "name": "Cycling Jersey Pro",
+    "brand": "Rapha",
+    "category": "Sports",
+    "price": 130.00,
+    "description": "Aerodynamic cycling jersey with moisture-wicking fabric, full-length zip, and three rear pockets.",
+    "image_url": "https://stelviocollection.com/cdn/shop/files/3773934941.jpg?v=1737034828&width=2500"
+  },
+  {
+    "id": 78,
+    "name": "Jump Rope Speed",
+    "brand": "Rogue Fitness",
+    "category": "Sports",
+    "price": 18.50,
+    "description": "Aircraft-grade aluminum handle speed rope with adjustable cable. Ball bearing rotation for smooth spins.",
+    "image_url": "https://images-na.ssl-images-amazon.com/images/I/41t1jUBgIML._UL1200_.jpg"
+  },
+  {
+    "id": 79,
+    "name": "Foam Roller Recovery",
+    "brand": "TriggerPoint",
+    "category": "Sports",
+    "price": 34.99,
+    "description": "High-density foam roller with textured surface for deep tissue massage. 13-inch compact design.",
+    "image_url": "https://m.media-amazon.com/images/I/71WUESEiowL._AC_SY300_SX300_QL70_FMwebp_.jpg"
+  },
+  {
+    "id": 80,
+    "name": "Swimming Goggles Racing",
+    "brand": "Speedo",
+    "category": "Sports",
+    "price": 35.00,
+    "description": "Low-profile racing goggles with anti-fog coating, UV protection, and speed-fit clip for quick adjustments.",
+    "image_url": "https://www.speedo.in/cdn/shop/products/812263D637_2.webp?v=1751016705&width=220"
+  },
+  {
+    "id": 81,
+    "name": "Basketball Indoor/Outdoor",
+    "brand": "Spalding",
+    "category": "Sports",
+    "price": 29.99,
+    "description": "Official size 7 composite leather basketball with deep channel design for superior grip and control.",
+    "image_url": "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 82,
+    "name": "Tennis Racquet Pro Staff",
+    "brand": "Wilson",
+    "category": "Sports",
+    "price": 229.00,
+    "description": "Professional tennis racquet with braided graphite frame, 97 sq in head, and leather grip. 11.6 oz unstrung.",
+    "image_url": "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 83,
+    "name": "Ski Goggles Anti-Fog",
+    "brand": "Smith Optics",
+    "category": "Sports",
+    "price": 180.00,
+    "description": "ChromaPop lens ski goggles with spherical design, anti-fog inner lens, and 3-layer face foam.",
+    "image_url": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 84,
+    "name": "Boxing Gloves Training",
+    "brand": "Everlast",
+    "category": "Sports",
+    "price": 49.99,
+    "description": "12oz training gloves with synthetic leather, multi-layer foam padding, and full mesh palm.",
+    "image_url": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 85,
+    "name": "Instant Film Camera",
+    "brand": "Fujifilm",
+    "category": "Electronics",
+    "price": 69.99,
+    "description": "Compact instant camera with automatic exposure, selfie mirror, and high-key mode for brighter photos.",
+    "image_url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 86,
+    "name": "E-Reader 6-Inch Display",
+    "brand": "Kindle",
+    "category": "Electronics",
+    "price": 139.99,
+    "description": "Glare-free 6-inch e-ink display with adjustable warm light, waterproof design, and weeks-long battery.",
+    "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 87,
+    "name": "Portable Power Bank 20000mAh",
+    "brand": "Anker",
+    "category": "Electronics",
+    "price": 45.99,
+    "description": "High-capacity portable charger with dual USB-A and USB-C outputs. Fast charging with PowerIQ technology.",
+    "image_url": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 88,
+    "name": "Wireless Charging Pad",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "price": 39.99,
+    "description": "Qi-certified wireless charging pad with LED indicator. Compatible with all Qi-enabled smartphones.",
+    "image_url": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 89,
+    "name": "Leather Bomber Jacket",
+    "brand": "AllSaints",
+    "category": "Clothing",
+    "price": 498.00,
+    "description": "Soft lamb leather bomber jacket with ribbed collar, cuffs, and hem. Zip front with snap storm flap.",
+    "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 90,
+    "name": "Pleated Midi Skirt",
+    "brand": "H&M",
+    "category": "Clothing",
+    "price": 34.99,
+    "description": "Flowing pleated midi skirt in lightweight chiffon. Elasticized waistband and fully lined.",
+    "image_url": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 91,
+    "name": "Cropped Denim Jacket",
+    "brand": "Madewell",
+    "category": "Clothing",
+    "price": 118.00,
+    "description": "Cropped trucker jacket in rigid denim with chest pockets, button front, and raw hem.",
+    "image_url": "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 92,
+    "name": "Striped Crew Socks Pack",
+    "brand": "Happy Socks",
+    "category": "Clothing",
+    "price": 39.99,
+    "description": "Pack of 4 colorful patterned crew socks in combed cotton. Reinforced toe and heel for durability.",
+    "image_url": "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 93,
+    "name": "Bamboo Wireless Charger",
+    "brand": "Grovemade",
+    "category": "Electronics",
+    "price": 119.00,
+    "description": "Artisan bamboo wireless charging pad with aluminum base. Fast 15W charging for premium desk aesthetics.",
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 94,
+    "name": "Standing Desk Mat",
+    "brand": "Topo",
+    "category": "Home & Kitchen",
+    "price": 99.00,
+    "description": "Ergonomic standing desk mat with terrain features to encourage movement. 26x29 inches of cushioned surface.",
+    "image_url": "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 95,
+    "name": "Copper Moscow Mule Mug Set",
+    "brand": "Coppure",
+    "category": "Home & Kitchen",
+    "price": 38.99,
+    "description": "Set of 4 solid copper mugs with brass handles. Food-safe nickel-lined interior. 16oz capacity each.",
+    "image_url": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 96,
+    "name": "Leather Journal Notebook",
+    "brand": "Leuchtturm1917",
+    "category": "Accessories",
+    "price": 24.95,
+    "description": "Hardcover journal with 251 numbered pages, table of contents, and 2 ribbon markers. Dot grid format.",
+    "image_url": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 97,
+    "name": "Stainless Steel Tumbler",
+    "brand": "YETI",
+    "category": "Home & Kitchen",
+    "price": 35.00,
+    "description": "30oz double-wall vacuum insulated tumbler with MagSlider lid. Keeps drinks ice-cold for hours.",
+    "image_url": "https://images.unsplash.com/photo-1570784009498-3ad1e8fdd42f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 98,
+    "name": "Retro Vinyl Record Player",
+    "brand": "Crosley",
+    "category": "Electronics",
+    "price": 89.95,
+    "description": "Vintage-style turntable with built-in speakers, Bluetooth connectivity, and USB recording capability.",
+    "image_url": "https://images.unsplash.com/photo-1539375665275-f9de415ef9ac?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 99,
+    "name": "Weighted Blanket 15lb",
+    "brand": "Gravity",
+    "category": "Home & Kitchen",
+    "price": 189.00,
+    "description": "Therapeutic weighted blanket with fine-grade glass beads and micro-fleece duvet cover. 48x72 inches.",
+    "image_url": "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 100,
+    "name": "Air Purifier HEPA Filter",
+    "brand": "Dyson",
+    "category": "Home & Kitchen",
+    "price": 449.99,
+    "description": "HEPA air purifier with activated carbon filter, 360-degree filtration, and real-time air quality display.",
+    "image_url": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 101,
+    "name": "Cotton Crew Neck T-Shirt",
+    "brand": "Uniqlo",
+    "category": "Clothing",
+    "price": 14.90,
+    "description": "Essential supima cotton crew neck tee with smooth finish. Pre-shrunk and colorfast for lasting quality.",
+    "image_url": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 102,
+    "name": "Windbreaker Jacket",
+    "brand": "Columbia",
+    "category": "Clothing",
+    "price": 60.00,
+    "description": "Packable windbreaker with hood, elastic cuffs, and drawcord adjustable hem. Water-resistant shell.",
+    "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 103,
+    "name": "Premium Leather Sneakers Black",
+    "brand": "Common Projects",
+    "category": "Shoes",
+    "price": 425.00,
+    "description": "Handcrafted Italian leather low-top sneakers with gold foil serial number. Margom rubber outsole.",
+    "image_url": "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 104,
+    "name": "Slip-On Loafers",
+    "brand": "Tod's",
+    "category": "Shoes",
+    "price": 545.00,
+    "description": "Gommino driving loafers in soft calfskin leather with rubber pebble sole and hand-stitched moccasin construction.",
+    "image_url": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 105,
+    "name": "Wireless Gaming Mouse",
+    "brand": "Razer",
+    "category": "Electronics",
+    "price": 149.99,
+    "description": "Ultra-lightweight wireless gaming mouse at 63g with optical sensor, 70-hour battery, and RGB underglow.",
+    "image_url": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 106,
+    "name": "Noise-Isolating In-Ear Monitors",
+    "brand": "Shure",
+    "category": "Electronics",
+    "price": 249.00,
+    "description": "Professional in-ear monitors with detachable cable, dual drivers, and sound-isolating sleeves for studio use.",
+    "image_url": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 107,
+    "name": "Mini Projector Portable",
+    "brand": "BenQ",
+    "category": "Electronics",
+    "price": 299.99,
+    "description": "Portable LED projector with 1080p resolution, built-in speaker, and HDMI/USB connectivity. 2-hour battery.",
+    "image_url": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 108,
+    "name": "Smart Fitness Scale",
+    "brand": "Withings",
+    "category": "Electronics",
+    "price": 99.95,
+    "description": "Wi-Fi connected smart scale measuring weight, body fat, water percentage, and muscle mass with app sync.",
+    "image_url": "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 109,
+    "name": "Leather Weekender Duffle",
+    "brand": "Polo Ralph Lauren",
+    "category": "Bags",
+    "price": 398.00,
+    "description": "Full-grain leather weekender with zip-around opening, padded shoulder strap, and brass hardware.",
+    "image_url": "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 110,
+    "name": "Nylon Camera Backpack",
+    "brand": "Peak Design",
+    "category": "Bags",
+    "price": 259.95,
+    "description": "Weatherproof camera backpack with FlexFold dividers, laptop sleeve, and side-access camera compartment.",
+    "image_url": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 111,
+    "name": "Titanium Frame Eyeglasses",
+    "brand": "Warby Parker",
+    "category": "Accessories",
+    "price": 145.00,
+    "description": "Lightweight titanium eyeglass frames with spring hinges. Prescription-ready with anti-reflective coating.",
+    "image_url": "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 112,
+    "name": "Stainless Steel Bracelet",
+    "brand": "David Yurman",
+    "category": "Accessories",
+    "price": 325.00,
+    "description": "Sterling silver cable bracelet with gold accent end caps. Signature twisted helix design.",
+    "image_url": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 113,
+    "name": "Merino Wool Beanie",
+    "brand": "Arc'teryx",
+    "category": "Accessories",
+    "price": 35.00,
+    "description": "Lightweight merino wool beanie with rolled brim. Naturally odor-resistant and temperature-regulating.",
+    "image_url": "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 114,
+    "name": "Cotton Canvas Apron",
+    "brand": "Hedley & Bennett",
+    "category": "Home & Kitchen",
+    "price": 65.00,
+    "description": "Professional chef apron in waxed canvas with adjustable neck strap, crossback design, and tool pockets.",
+    "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 115,
+    "name": "Espresso Machine Semi-Auto",
+    "brand": "Breville",
+    "category": "Home & Kitchen",
+    "price": 749.95,
+    "description": "Semi-automatic espresso machine with 15-bar Italian pump, built-in grinder, and micro-foam milk texturing.",
+    "image_url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 116,
+    "name": "Robot Vacuum Cleaner",
+    "brand": "iRobot",
+    "category": "Home & Kitchen",
+    "price": 349.99,
+    "description": "Smart robot vacuum with LiDAR navigation, 3-stage cleaning system, and self-emptying base compatibility.",
+    "image_url": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 117,
+    "name": "Skateboard Complete",
+    "brand": "Element",
+    "category": "Sports",
+    "price": 79.95,
+    "description": "Complete skateboard with 7-ply maple deck, ABEC-7 bearings, and 52mm wheels. Street-ready out of the box.",
+    "image_url": "https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 118,
+    "name": "Climbing Chalk Bag",
+    "brand": "Black Diamond",
+    "category": "Sports",
+    "price": 21.95,
+    "description": "Cylindrical chalk bag with drawstring closure, fleece lining, and webbing belt. Zippered accessory pocket.",
+    "image_url": "https://images.unsplash.com/photo-1522163182402-834f871fd851?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 119,
+    "name": "Compression Leggings",
+    "brand": "Lululemon",
+    "category": "Clothing",
+    "price": 98.00,
+    "description": "High-rise compression leggings with Nulux fabric, hidden waistband pocket, and 28-inch inseam.",
+    "image_url": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 120,
+    "name": "Flannel Plaid Shirt",
+    "brand": "Pendleton",
+    "category": "Clothing",
+    "price": 129.00,
+    "description": "Pure virgin wool flannel shirt in classic plaid pattern. Button front with two chest pockets.",
+    "image_url": "https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 121,
+    "name": "Platform Running Shoes",
+    "brand": "Hoka",
+    "category": "Shoes",
+    "price": 145.00,
+    "description": "Max-cushioned running shoes with meta-rocker geometry, breathable engineered mesh, and rubber outsole.",
+    "image_url": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 122,
+    "name": "Waterproof Rain Boots",
+    "brand": "Hunter",
+    "category": "Shoes",
+    "price": 150.00,
+    "description": "Iconic tall rain boots in natural rubber with cotton lining. Handcrafted with vulcanized construction.",
+    "image_url": "https://www.mytheresa.com/image/1094/1238/100/c9/P01200956.jpg"
+  },
+  {
+    "id": 123,
+    "name": "Wireless Keyboard Compact",
+    "brand": "Apple",
+    "category": "Electronics",
+    "price": 99.00,
+    "description": "Compact wireless keyboard with Touch ID, scissor mechanism keys, and up to one month battery life.",
+    "image_url": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 124,
+    "name": "Webcam 4K Streaming",
+    "brand": "Logitech",
+    "category": "Electronics",
+    "price": 199.99,
+    "description": "4K streaming webcam with AI-powered framing, noise-canceling mics, and adjustable field of view.",
+    "image_url": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 125,
+    "name": "Electric Toothbrush Smart",
+    "brand": "Oral-B",
+    "category": "Home & Kitchen",
+    "price": 199.99,
+    "description": "Smart electric toothbrush with AI brushing recognition, 3D cleaning action, and Bluetooth app connectivity.",
+    "image_url": "https://images.unsplash.com/photo-1559591937-2a45dbe9b8e5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 126,
+    "name": "Outdoor Camping Tent 4P",
+    "brand": "REI Co-op",
+    "category": "Sports",
+    "price": 279.00,
+    "description": "Freestanding 4-person tent with full rainfly, 2 doors, mesh panels, and color-coded poles for easy setup.",
+    "image_url": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 127,
+    "name": "LED Headlamp Rechargeable",
+    "brand": "Petzl",
+    "category": "Sports",
+    "price": 69.95,
+    "description": "Rechargeable LED headlamp with 450 lumens, multiple beam patterns, red light mode, and 2-hour charge.",
+    "image_url": "https://static.10kya.com/media/catalog/product/cache/1/image/640x/b05d625d6b6a602168d46abb7a406194/p/e/petzl-ulatra-rush-e52-h-main-10kya-1100x1100.jpg"
+  },
+  {
+    "id": 128,
+    "name": "Insulated Food Container",
+    "brand": "Zojirushi",
+    "category": "Home & Kitchen",
+    "price": 25.00,
+    "description": "Vacuum insulated food jar keeps food hot for 6 hours. Wide mouth for easy eating, 16oz capacity.",
+    "image_url": "https://images.unsplash.com/photo-1610824224972-db9a8dabbe06?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 129,
+    "name": "Pocket Knife Multi-Tool",
+    "brand": "Leatherman",
+    "category": "Accessories",
+    "price": 89.95,
+    "description": "18-tool stainless steel multi-tool with pliers, knife, screwdrivers, wire cutters, and 25-year warranty.",
+    "image_url": "https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 130,
+    "name": "Slim Card Holder Wallet",
+    "brand": "Bellroy",
+    "category": "Accessories",
+    "price": 79.00,
+    "description": "Ultra-slim vegetable-tanned leather card holder. Holds 4-12 cards with quick-access pull tab.",
+    "image_url": "https://images.unsplash.com/photo-1606503153255-59d7ae5e43e6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 131,
+    "name": "Trail Running Shoes",
+    "brand": "Salomon",
+    "category": "Shoes",
+    "price": 130.00,
+    "description": "Aggressive trail running shoes with Contagrip outsole, SensiFit cradle, and Quicklace system.",
+    "image_url": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 132,
+    "name": "Espadrille Wedge Sandals",
+    "brand": "Soludos",
+    "category": "Shoes",
+    "price": 75.00,
+    "description": "Classic espadrille wedge sandals with canvas upper, jute midsole, and ankle wrap ties.",
+    "image_url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 133,
+    "name": "Knit Cardigan Sweater",
+    "brand": "COS",
+    "category": "Clothing",
+    "price": 135.00,
+    "description": "Relaxed-fit ribbed knit cardigan in organic cotton blend with shawl collar and patch pockets.",
+    "image_url": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 134,
+    "name": "Cargo Utility Pants",
+    "brand": "Carhartt",
+    "category": "Clothing",
+    "price": 49.99,
+    "description": "Rugged flex relaxed-fit canvas cargo pants with reinforced knees, triple-stitched seams, and utility pockets.",
+    "image_url": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 135,
+    "name": "Bamboo Fiber Bath Towel Set",
+    "brand": "Brooklinen",
+    "category": "Home & Kitchen",
+    "price": 69.00,
+    "description": "Set of 4 luxuriously soft bamboo-cotton blend bath towels. Highly absorbent with quick-dry technology.",
+    "image_url": "https://images.unsplash.com/photo-1616627988170-851c41cd29ba?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 136,
+    "name": "Stainless Steel Cookware Set",
+    "brand": "All-Clad",
+    "category": "Home & Kitchen",
+    "price": 699.99,
+    "description": "10-piece tri-ply stainless steel cookware set with copper core for even heat distribution. Dishwasher safe.",
+    "image_url": "https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 137,
+    "name": "Compact Binoculars 10x42",
+    "brand": "Nikon",
+    "category": "Sports",
+    "price": 296.95,
+    "description": "Waterproof roof prism binoculars with multi-coated lenses, turn-and-slide eyecups, and tripod adapter.",
+    "image_url": "https://images.unsplash.com/photo-1502982899975-893c9cf39028?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 138,
+    "name": "Indoor Cycling Shoes",
+    "brand": "Shimano",
+    "category": "Shoes",
+    "price": 100.00,
+    "description": "SPD-compatible indoor cycling shoes with breathable synthetic upper, lightweight fiberglass sole, and Velcro straps.",
+    "image_url": "https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 139,
+    "name": "Smart LED Light Strip",
+    "brand": "Philips Hue",
+    "category": "Electronics",
+    "price": 79.99,
+    "description": "16 million color LED light strip with app control, voice assistant compatibility, and music sync.",
+    "image_url": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 140,
+    "name": "Digital Drawing Tablet",
+    "brand": "Wacom",
+    "category": "Electronics",
+    "price": 79.95,
+    "description": "Pressure-sensitive drawing tablet with 4096 levels, battery-free pen, and customizable ExpressKeys.",
+    "image_url": "https://images.unsplash.com/photo-1588200908342-23b585c03e26?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 141,
+    "name": "Premium Yoga Block Set",
+    "brand": "Gaiam",
+    "category": "Sports",
+    "price": 16.98,
+    "description": "Set of 2 high-density EVA foam yoga blocks with beveled edges. 4x6x9 inches for optimal support.",
+    "image_url": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 142,
+    "name": "Magnetic Phone Mount Car",
+    "brand": "iOttie",
+    "category": "Electronics",
+    "price": 24.95,
+    "description": "Magnetic car phone mount with rare earth magnets, dashboard adhesive, and 360-degree rotation.",
+    "image_url": "https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 143,
+    "name": "Silk Eye Mask",
+    "brand": "Slip",
+    "category": "Accessories",
+    "price": 50.00,
+    "description": "Pure mulberry silk eye mask with adjustable elastic strap. Hypoallergenic and temperature-regulating.",
+    "image_url": "https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 144,
+    "name": "Rechargeable Hand Warmer",
+    "brand": "Zippo",
+    "category": "Accessories",
+    "price": 29.95,
+    "description": "Rechargeable hand warmer with 6-hour runtime, 2 heat settings, and built-in 5200mAh power bank.",
+    "image_url": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 145,
+    "name": "Essential Oil Diffuser",
+    "brand": "Vitruvi",
+    "category": "Home & Kitchen",
+    "price": 119.00,
+    "description": "Stone diffuser with ultrasonic technology, ambient lighting, and 90ml capacity for 7-hour runtime.",
+    "image_url": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 146,
+    "name": "Memory Foam Pillow",
+    "brand": "Tempur-Pedic",
+    "category": "Home & Kitchen",
+    "price": 69.00,
+    "description": "Contoured memory foam pillow with cooling gel layer and removable washable cover. Medium firmness.",
+    "image_url": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 147,
+    "name": "USB Microphone Podcast",
+    "brand": "Blue Yeti",
+    "category": "Electronics",
+    "price": 129.99,
+    "description": "USB condenser microphone with 4 pickup patterns, gain control, and zero-latency monitoring for podcasts.",
+    "image_url": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 148,
+    "name": "Lightweight Hiking Sandals",
+    "brand": "Keen",
+    "category": "Shoes",
+    "price": 110.00,
+    "description": "Hybrid water sandals with rubber toe cap, quick-dry webbing, and multi-directional lug outsole.",
+    "image_url": "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 149,
+    "name": "Hardshell Carry-On Luggage",
+    "brand": "Away",
+    "category": "Bags",
+    "price": 275.00,
+    "description": "Polycarbonate carry-on with 360° spinner wheels, TSA-approved lock, and ejectable battery charger.",
+    "image_url": "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 150,
+    "name": "Noise Machine White Sound",
+    "brand": "LectroFan",
+    "category": "Home & Kitchen",
+    "price": 49.95,
+    "description": "Compact white noise machine with 20 unique sounds including fan and nature options. Timer and volume control.",
+    "image_url": "https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&h=400&fit=crop"
+  }
+]
