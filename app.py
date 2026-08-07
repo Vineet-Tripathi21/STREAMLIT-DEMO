@@ -143,10 +143,41 @@ button[kind="secondary"]:hover, button[data-testid="baseButton-secondary"]:hover
 [data-testid="stFileUploaderDropzone"] * { color: var(--text-secondary) !important; }
 [data-testid="stFileUploaderDropzoneInstructions"] svg { fill: var(--text-secondary) !important; }
 
-/* Tabs — match purple accent instead of default red */
-[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background-color: var(--primary) !important; }
+/* Tabs — pill-highlight style instead of default underline */
+[data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 4px; border-bottom: none !important; }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { display: none !important; }
+[data-testid="stTabs"] button[role="tab"] {
+    border-radius: 9999px !important;
+    padding: 6px 18px !important;
+    background: transparent;
+}
+[data-testid="stTabs"] button[aria-selected="true"] {
+    background: #eef0fe !important;
+}
 [data-testid="stTabs"] button[aria-selected="true"] p { color: var(--primary) !important; font-weight: 700 !important; }
-[data-testid="stTabs"] button p { font-size: 0.95rem !important; }
+[data-testid="stTabs"] button[aria-selected="false"] p { color: var(--text-secondary) !important; }
+[data-testid="stTabs"] [data-testid="stTabsContainer"] { border-bottom: 1px solid var(--border-light); }
+
+/* Unified search bar pill */
+div.st-key-search_bar {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 9999px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+}
+div.st-key-search_bar [data-testid="stTextInput"] input {
+    border: none !important;
+    padding: 8px 4px !important;
+}
+div.st-key-search_bar button[kind="secondary"] {
+    border: none !important;
+    background: transparent !important;
+    font-size: 1.1rem !important;
+    padding: 4px 8px !important;
+}
+div.st-key-search_bar [data-testid="stPopoverButton"] { border: none !important; box-shadow: none !important; }
 
 .product-card {
     background: var(--card-bg);
@@ -312,7 +343,7 @@ with nav_col1:
     )
     st.markdown(logo_html, unsafe_allow_html=True)
 
-tab_home, tab_catalog = st.tabs(["Home", "Catalog"])
+tab_home, tab_catalog, tab_admin = st.tabs(["Home", "Catalog", "Admin"])
 
 # ----------------------------------------------------------------------
 # HOME TAB — hero + search
@@ -348,25 +379,39 @@ with tab_home:
             )
 
     st.write("")
-    search_col1, search_col2 = st.columns([1, 1])
-    with search_col1:
-        uploaded_image = st.file_uploader("Drop an image", type=["jpg", "jpeg", "png"], label_visibility="collapsed")
-        if uploaded_image:
-            st.image(uploaded_image, caption="Query image", width=160)
-    with search_col2:
-        text_query = st.text_input(
-            "Describe it",
-            value=st.session_state.text_query,
-            placeholder="Describe it, or drop an image to find similar products…",
-            label_visibility="collapsed",
-        )
-        st.caption("Try: " + " · ".join(EXAMPLE_QUERIES))
 
-    with st.expander("Search settings"):
-        image_weight = st.slider("Image vs. text weight", 0.0, 1.0, 0.7, 0.1)
-        top_k = st.slider("Number of results", 4, 20, 12)
+    # --- Unified search bar: upload (popover) | text input | settings (popover) | search button ---
+    uploaded_image = None
+    image_weight = 0.7
+    top_k = 12
+    with st.container(key="search_bar"):
+        c_upload, c_text, c_settings, c_search = st.columns([0.7, 6, 0.7, 1.3], vertical_alignment="center")
+        with c_upload:
+            with st.popover("🖼️", use_container_width=False):
+                uploaded_image = st.file_uploader(
+                    "Upload a product image", type=["jpg", "jpeg", "png"], key="uploader"
+                )
+                if uploaded_image:
+                    st.image(uploaded_image, caption="Query image", width=140)
+        with c_text:
+            text_query = st.text_input(
+                "Describe it",
+                value=st.session_state.text_query,
+                placeholder="Describe it, or drop an image to find similar products…",
+                label_visibility="collapsed",
+            )
+        with c_settings:
+            with st.popover("⚙️", use_container_width=False):
+                image_weight = st.slider("Image vs. text weight", 0.0, 1.0, 0.7, 0.1)
+                top_k = st.slider("Number of results", 4, 20, 12)
+        with c_search:
+            run_search = st.button("🔎 Search", type="primary", use_container_width=True)
 
-    run_search = st.button("🔍 Search", type="primary", use_container_width=True)
+    st.markdown(
+        "<div style='text-align:center;color:#9aa0a6;font-size:0.85rem;margin-top:10px;'>Try: "
+        + " · ".join(EXAMPLE_QUERIES) + "</div>",
+        unsafe_allow_html=True,
+    )
 
     if run_search:
         if not uploaded_image and not text_query.strip():
@@ -472,3 +517,40 @@ with tab_catalog:
     for i, product in enumerate(filtered):
         with grid_cols[i % 4]:
             render_product_card(product)
+
+# ----------------------------------------------------------------------
+# ADMIN TAB — read-only catalog stats
+# (This demo has no database, so it's view-only rather than faking
+#  working edit/delete controls. The real admin dashboard with full
+#  CRUD lives in the FastAPI + React app — see GitHub.)
+# ----------------------------------------------------------------------
+with tab_admin:
+    st.markdown("### Catalog overview")
+    st.caption("Read-only snapshot for this demo — full add/edit/delete tooling lives in the production app.")
+
+    all_products = list(catalog.values())
+    avg_price = sum(p.get("price", 0) for p in all_products) / len(all_products) if all_products else 0
+
+    s1, s2, s3 = st.columns(3)
+    for col, value, label in [
+        (s1, len(all_products), "Total products"),
+        (s2, len(categories), "Categories"),
+        (s3, f"${avg_price:,.0f}", "Avg. price"),
+    ]:
+        with col:
+            st.markdown(
+                f'<div class="lf-feature-card" style="text-align:left;">'
+                f'<div style="font-size:1.6rem;font-weight:800;color:#18181b;">{value}</div>'
+                f'<div style="color:#6b7280;font-size:0.9rem;">{label}</div></div>',
+                unsafe_allow_html=True,
+            )
+
+    st.write("")
+    st.dataframe(
+        [
+            {"Product": p["name"], "Category": p.get("category", ""), "Price": f"${p.get('price', 0)}"}
+            for p in all_products
+        ],
+        use_container_width=True,
+        hide_index=True,
+    )
