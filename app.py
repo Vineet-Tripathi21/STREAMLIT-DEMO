@@ -101,7 +101,8 @@ h1, h2, h3 { color: var(--text-primary) !important; }
 .lf-feature-title { font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
 .lf-feature-desc { color: var(--text-secondary); font-size: 0.9rem; }
 
-.stButton > button {
+/* Only PRIMARY buttons get the solid purple pill style */
+button[kind="primary"], button[data-testid="baseButton-primary"] {
     background: var(--primary) !important;
     color: white !important;
     border: none !important;
@@ -109,27 +110,43 @@ h1, h2, h3 { color: var(--text-primary) !important; }
     font-weight: 600 !important;
     padding: 8px 22px !important;
 }
-.stButton > button:hover { background: var(--primary-light) !important; }
+button[kind="primary"]:hover, button[data-testid="baseButton-primary"]:hover {
+    background: var(--primary-light) !important;
+}
 
-.lf-pill-inactive button {
+/* SECONDARY buttons stay as neutral outlined pills */
+button[kind="secondary"], button[data-testid="baseButton-secondary"] {
     background: white !important;
     color: var(--text-secondary) !important;
     border: 1px solid var(--border-light) !important;
     border-radius: 9999px !important;
     font-weight: 500 !important;
 }
+button[kind="secondary"]:hover, button[data-testid="baseButton-secondary"]:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
 
 [data-testid="stTextInput"] input {
     border-radius: 9999px !important;
     border: 1px solid var(--border-light) !important;
     padding: 10px 18px !important;
+    background: white !important;
+    color: var(--text-primary) !important;
 }
 
-[data-testid="stFileUploader"] {
+[data-testid="stFileUploaderDropzone"] {
     border-radius: 16px !important;
     border: 1px dashed var(--border-light) !important;
-    background: white;
+    background: white !important;
 }
+[data-testid="stFileUploaderDropzone"] * { color: var(--text-secondary) !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] svg { fill: var(--text-secondary) !important; }
+
+/* Tabs — match purple accent instead of default red */
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background-color: var(--primary) !important; }
+[data-testid="stTabs"] button[aria-selected="true"] p { color: var(--primary) !important; font-weight: 700 !important; }
+[data-testid="stTabs"] button p { font-size: 0.95rem !important; }
 
 .product-card {
     background: var(--card-bg);
@@ -285,14 +302,15 @@ categories = sorted({p.get("category", "") for p in catalog.values() if p.get("c
 # ----------------------------------------------------------------------
 nav_col1, nav_col2 = st.columns([3, 2])
 with nav_col1:
-    st.markdown(
-        '<div style="display:flex;align-items:center;gap:10px;">'
+    logo_html = (
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">'
         '<div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);'
-        'display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🔎</div>'
-        '<span style="font-weight:800;font-size:1.3rem;">Lens<span style="color:#6366f1;">Find</span></span>'
-        '</div>',
-        unsafe_allow_html=True,
+        'display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">&#128269;</div>'
+        '<span style="font-weight:800;font-size:1.3rem;color:#18181b;">Lens'
+        '<span style="color:#6366f1;">Find</span></span>'
+        '</div>'
     )
+    st.markdown(logo_html, unsafe_allow_html=True)
 
 tab_home, tab_catalog = st.tabs(["Home", "Catalog"])
 
