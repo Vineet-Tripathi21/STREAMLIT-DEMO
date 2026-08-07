@@ -1,9 +1,9 @@
 """
 Visual Product Search Engine — Streamlit Demo
 ------------------------------------------------
-Lightweight public demo of the CLIP + FAISS multimodal search engine.
-Styled to match the LensFind reference design (light theme, purple accent,
-pill filters, query-vs-match comparison).
+Rebuilt to match the real Home.jsx / FloatingSearchBar / ProductCard /
+QuickViewModal React components: floating glass search bar, skeleton
+loading, hover-lift product cards, and a Quick View comparison modal.
 """
 
 import json
@@ -20,224 +20,133 @@ from transformers import CLIPModel, CLIPProcessor
 
 st.set_page_config(page_title="LensFind — Visual Product Search", page_icon="🔎", layout="wide")
 
-# ----------------------------------------------------------------------
-# Custom CSS — light theme, purple accent, matching the reference design
-# ----------------------------------------------------------------------
 CUSTOM_CSS = """
 <style>
 :root {
     --primary: #6366f1;
-    --primary-light: #818cf8;
-    --primary-tint: #eef0fe;
-    --text-primary: #18181b;
-    --text-secondary: #6b7280;
-    --border-light: #e5e7eb;
-    --card-bg: #ffffff;
+    --violet: #8b5cf6;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-light: #e2e8f0;
 }
 
 .stApp {
-    background: linear-gradient(180deg, #f6f5fc 0%, #ffffff 320px);
+    background: linear-gradient(180deg, #f8f7fd 0%, #ffffff 400px);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-
 [data-testid="stSidebar"] { display: none; }
+[data-testid="stAppViewContainer"] > .main { padding-bottom: 140px; }
 
 h1, h2, h3 { color: var(--text-primary) !important; }
 
 .lf-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 16px;
-    border-radius: 9999px;
-    border: 1px solid var(--border-light);
-    background: white;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 16px; border-radius: 9999px;
+    border: 1px solid var(--border-light); background: white;
+    color: var(--text-secondary); font-size: 0.85rem; font-weight: 500;
     margin-bottom: 20px;
 }
-
 .lf-hero-title {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--text-primary);
-    text-align: center;
-    margin-bottom: 14px;
+    font-size: 3rem; font-weight: 700; line-height: 1.1;
+    color: var(--text-primary); text-align: center; margin-bottom: 14px;
+    letter-spacing: -0.02em;
 }
-
-.lf-hero-title .accent { color: var(--primary); }
-
+.lf-hero-title .accent {
+    background: linear-gradient(90deg, var(--primary), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
 .lf-hero-sub {
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    max-width: 640px;
-    margin: 0 auto 32px auto;
+    text-align: center; color: var(--text-secondary); font-size: 1.05rem;
+    max-width: 620px; margin: 0 auto 32px auto;
 }
-
 .lf-feature-card {
-    background: white;
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 20px;
-    height: 100%;
+    background: rgba(255,255,255,0.7); border: 1px solid var(--border-light);
+    border-radius: 16px; padding: 20px; height: 100%;
 }
-
 .lf-feature-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--primary-tint);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    margin-bottom: 12px;
+    width: 40px; height: 40px; border-radius: 10px; background: #eef0fe;
+    color: var(--primary); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 12px;
 }
-
 .lf-feature-title { font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
 .lf-feature-desc { color: var(--text-secondary); font-size: 0.9rem; }
 
-/* Only PRIMARY buttons get the solid purple pill style */
-button[kind="primary"], button[data-testid="baseButton-primary"] {
-    background: var(--primary) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 9999px !important;
-    font-weight: 600 !important;
-    padding: 8px 22px !important;
-}
-button[kind="primary"]:hover, button[data-testid="baseButton-primary"]:hover {
-    background: var(--primary-light) !important;
-}
-
-/* SECONDARY buttons stay as neutral outlined pills */
-button[kind="secondary"], button[data-testid="baseButton-secondary"] {
-    background: white !important;
-    color: var(--text-secondary) !important;
-    border: 1px solid var(--border-light) !important;
-    border-radius: 9999px !important;
-    font-weight: 500 !important;
-}
-button[kind="secondary"]:hover, button[data-testid="baseButton-secondary"]:hover {
-    border-color: var(--primary) !important;
-    color: var(--primary) !important;
-}
-
-[data-testid="stTextInput"] input {
-    border-radius: 9999px !important;
-    border: 1px solid var(--border-light) !important;
-    padding: 10px 18px !important;
-    background: white !important;
-    color: var(--text-primary) !important;
-}
-
-[data-testid="stFileUploaderDropzone"] {
-    border-radius: 16px !important;
-    border: 1px dashed var(--border-light) !important;
-    background: white !important;
-}
-[data-testid="stFileUploaderDropzone"] * { color: var(--text-secondary) !important; }
-[data-testid="stFileUploaderDropzoneInstructions"] svg { fill: var(--text-secondary) !important; }
-
-/* Tabs — pill-highlight style instead of default underline */
+/* Tabs */
 [data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 4px; border-bottom: none !important; }
 [data-testid="stTabs"] [data-baseweb="tab-highlight"] { display: none !important; }
-[data-testid="stTabs"] button[role="tab"] {
-    border-radius: 9999px !important;
-    padding: 6px 18px !important;
-    background: transparent;
-}
-[data-testid="stTabs"] button[aria-selected="true"] {
-    background: #eef0fe !important;
-}
+[data-testid="stTabs"] button[role="tab"] { border-radius: 9999px !important; padding: 6px 18px !important; background: transparent; }
+[data-testid="stTabs"] button[aria-selected="true"] { background: #eef0fe !important; }
 [data-testid="stTabs"] button[aria-selected="true"] p { color: var(--primary) !important; font-weight: 700 !important; }
 [data-testid="stTabs"] button[aria-selected="false"] p { color: var(--text-secondary) !important; }
-[data-testid="stTabs"] [data-testid="stTabsContainer"] { border-bottom: 1px solid var(--border-light); }
 
-/* Unified search bar pill */
+/* Buttons */
+button[kind="primary"], button[data-testid="baseButton-primary"] {
+    background: linear-gradient(90deg, var(--primary), var(--violet)) !important;
+    color: white !important; border: none !important; border-radius: 9999px !important;
+    font-weight: 600 !important; padding: 8px 22px !important;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.25) !important;
+}
+button[kind="secondary"], button[data-testid="baseButton-secondary"] {
+    background: white !important; color: var(--text-secondary) !important;
+    border: 1px solid var(--border-light) !important; border-radius: 9999px !important; font-weight: 500 !important;
+}
+button[kind="secondary"]:hover { border-color: var(--primary) !important; color: var(--primary) !important; }
+
+/* Floating glass search bar */
 div.st-key-search_bar {
-    background: white;
-    border: 1px solid var(--border-light);
-    border-radius: 9999px;
-    padding: 6px 10px;
-    display: flex;
-    align-items: center;
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    width: min(760px, 92vw); z-index: 999;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+    border: 1px solid rgba(226,232,240,0.8); border-radius: 9999px;
+    padding: 8px 10px; box-shadow: 0 8px 32px rgba(15,23,42,0.12);
 }
-div.st-key-search_bar [data-testid="stTextInput"] input {
-    border: none !important;
-    padding: 8px 4px !important;
+div.st-key-search_bar [data-testid="stTextInput"] input { border: none !important; padding: 10px 4px !important; background: transparent !important; }
+div.st-key-search_bar button[kind="secondary"] { border: none !important; background: #f1f5f9 !important; font-size: 1.05rem !important; border-radius: 9999px !important; }
+div.st-key-search_controls {
+    position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+    width: min(760px, 92vw); z-index: 998;
+    background: rgba(255,255,255,0.9); backdrop-filter: blur(20px);
+    border: 1px solid rgba(226,232,240,0.8); border-radius: 20px;
+    padding: 18px 22px; box-shadow: 0 8px 32px rgba(15,23,42,0.12);
 }
-div.st-key-search_bar button[kind="secondary"] {
-    border: none !important;
-    background: transparent !important;
-    font-size: 1.1rem !important;
-    padding: 4px 8px !important;
-}
-div.st-key-search_bar [data-testid="stPopoverButton"] { border: none !important; box-shadow: none !important; }
 
+/* Product cards */
 .product-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 18px;
+    background: white; border: 1px solid var(--border-light); border-radius: 16px;
+    overflow: hidden; margin-bottom: 18px; transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
-.product-card img { border-radius: 0 !important; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(15,23,42,0.10); }
+.product-card img { border-radius: 0 !important; aspect-ratio: 4/5; object-fit: cover; }
 .product-card-body { padding: 14px 16px 16px 16px; }
-.product-category {
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--primary);
-}
-.product-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; margin: 4px 0 4px 0; }
-.product-desc { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 8px; }
+.product-category { text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; }
+.product-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; margin: 3px 0 4px 0; }
+.product-desc { color: var(--text-secondary); font-size: 0.83rem; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .product-price { font-weight: 700; color: var(--text-primary); font-size: 1.05rem; }
-.relevance-tag {
-    float: right;
-    background: var(--primary-tint);
-    color: var(--primary);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 2px 10px;
-    border-radius: 9999px;
-}
+.relevance-bar-track { width: 100%; height: 5px; background: #f1f5f9; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.relevance-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--violet)); border-radius: 3px; }
 
-.lf-compare-box {
-    background: white;
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 20px;
-}
-.lf-compare-label {
-    text-transform: uppercase;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-}
+/* Skeleton */
+.skeleton-card { background: white; border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
+.skeleton-img { aspect-ratio: 4/5; background: #e2e8f0; animation: pulse 1.4s ease-in-out infinite; }
+.skeleton-line { height: 12px; background: #e2e8f0; border-radius: 6px; margin: 10px 14px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.lf-compare-box { background: white; border: 1px solid var(--border-light); border-radius: 16px; padding: 20px; }
+.lf-compare-label { text-transform: uppercase; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 10px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-EMBEDDING_DIM = 512
 CLIP_MODEL_NAME = "openai/clip-vit-base-patch32"
 CATALOG_PATH = os.path.join(os.path.dirname(__file__), "catalog.json")
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "catalog.index")
-PLACEHOLDER_IMG = "https://placehold.co/400x400/f6f5fc/6366f1?text=No+Image"
-
+PLACEHOLDER_IMG = "https://placehold.co/400x500/f8f7fd/6366f1?text=No+Image"
 EXAMPLE_QUERIES = ["red leather handbag", "minimalist table lamp", "black wayfarer sunglasses", "leather backpack"]
 
-
-# ----------------------------------------------------------------------
-# Cached resources
-# ----------------------------------------------------------------------
 
 @st.cache_resource(show_spinner="Loading model…")
 def load_clip():
@@ -265,27 +174,27 @@ def fetch_image_bytes(url: str):
         return None
 
 
-def normalize(vec: np.ndarray) -> np.ndarray:
+def normalize(vec):
     norm = np.linalg.norm(vec, axis=-1, keepdims=True)
     norm = np.where(norm == 0, 1, norm)
     return (vec / norm).astype(np.float32)
 
 
-def encode_image(model, processor, image: Image.Image) -> np.ndarray:
+def encode_image(model, processor, image):
     inputs = processor(images=image.convert("RGB"), return_tensors="pt")
     with torch.no_grad():
         features = model.get_image_features(**inputs)
     return normalize(features.numpy().flatten())
 
 
-def encode_text(model, processor, text: str) -> np.ndarray:
+def encode_text(model, processor, text):
     inputs = processor(text=[text], return_tensors="pt", padding=True, truncation=True)
     with torch.no_grad():
         features = model.get_text_features(**inputs)
     return normalize(features.numpy().flatten())
 
 
-def search(index, query_vector: np.ndarray, top_k: int = 12):
+def search(index, query_vector, top_k=12):
     query_vector = np.ascontiguousarray(query_vector.reshape(1, -1), dtype=np.float32)
     scores, ids = index.search(query_vector, min(top_k, index.ntotal))
     return [(int(pid), float(score)) for pid, score in zip(ids[0], scores[0]) if pid != -1]
@@ -300,7 +209,34 @@ def relative_relevance(scores):
     return [40 + 60 * (s - lo) / (hi - lo) for s in scores]
 
 
-def render_product_card(product, relevance=None):
+@st.dialog("Quick View")
+def quick_view_dialog(product, relevance, query_image_bytes, query_text):
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown('<div class="lf-compare-label">Your query</div>', unsafe_allow_html=True)
+        if query_image_bytes:
+            st.image(query_image_bytes, use_container_width=True)
+        elif query_text:
+            st.markdown(
+                f'<div style="color:#64748b;padding:50px 10px;text-align:center;font-style:italic;">"{query_text}"</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown('<div style="color:#94a3b8;padding:50px 10px;text-align:center;">Text-only search</div>', unsafe_allow_html=True)
+    with c2:
+        st.markdown('<div class="lf-compare-label">⇄ Best match</div>', unsafe_allow_html=True)
+        img_bytes = fetch_image_bytes(product["image_url"])
+        st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
+    st.markdown(f"**{product['category']}**")
+    st.markdown(f"### {product['name']}")
+    st.caption(product.get("description", ""))
+    st.markdown(f"### ${product.get('price', 'N/A')}")
+    if relevance is not None:
+        st.caption(f"Similarity confidence: {relevance:.0f}%")
+        st.progress(min(max(relevance / 100, 0.0), 1.0))
+
+
+def render_product_card(product, relevance=None, query_image_bytes=None, query_text=""):
     st.markdown('<div class="product-card">', unsafe_allow_html=True)
     img_bytes = fetch_image_bytes(product["image_url"])
     st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
@@ -308,10 +244,22 @@ def render_product_card(product, relevance=None):
         f'<div class="product-card-body">'
         f'<div class="product-category">{product.get("category", "")}</div>'
         f'<div class="product-name">{product["name"]}</div>'
-        f'<div class="product-desc">{product.get("description", "")[:70]}</div>'
-        f'<div class="product-price">${product.get("price", "N/A")}'
-        + (f'<span class="relevance-tag">{relevance:.0f}% match</span>' if relevance is not None else '')
-        + '</div></div></div>',
+        f'<div class="product-desc">{product.get("description", "")}</div>'
+        f'<div class="product-price">${product.get("price", "N/A")}</div>'
+        + (f'<div class="relevance-bar-track"><div class="relevance-bar-fill" style="width:{relevance:.0f}%;"></div></div>' if relevance is not None else '')
+        + '</div></div>',
+        unsafe_allow_html=True,
+    )
+    if st.button("👁 View", key=f"view_{product['id']}", type="secondary", use_container_width=True):
+        quick_view_dialog(product, relevance, query_image_bytes, query_text)
+
+
+def render_skeleton_card():
+    st.markdown(
+        '<div class="skeleton-card"><div class="skeleton-img"></div>'
+        '<div class="skeleton-line" style="width:30%;"></div>'
+        '<div class="skeleton-line" style="width:70%;"></div>'
+        '<div class="skeleton-line" style="width:90%;"></div></div>',
         unsafe_allow_html=True,
     )
 
@@ -320,7 +268,8 @@ def render_product_card(product, relevance=None):
 # Session state
 # ----------------------------------------------------------------------
 for key, default in [("results", None), ("search_time", None), ("text_query", ""),
-                      ("category_filter", "All"), ("query_image_bytes", None)]:
+                      ("category_filter", "All"), ("query_image_bytes", None),
+                      ("is_searching", False), ("pending_uploaded", None), ("pending_text", "")]:
     if key not in st.session_state:
         st.session_state[key] = default
 
@@ -329,168 +278,151 @@ catalog, index = load_catalog_and_index()
 categories = sorted({p.get("category", "") for p in catalog.values() if p.get("category")})
 
 # ----------------------------------------------------------------------
-# Header / nav
+# Header
 # ----------------------------------------------------------------------
-nav_col1, nav_col2 = st.columns([3, 2])
-with nav_col1:
-    logo_html = (
-        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">'
-        '<div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);'
-        'display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">&#128269;</div>'
-        '<span style="font-weight:800;font-size:1.3rem;color:#18181b;">Lens'
-        '<span style="color:#6366f1;">Find</span></span>'
-        '</div>'
-    )
-    st.markdown(logo_html, unsafe_allow_html=True)
+logo_html = (
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">'
+    '<div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);'
+    'display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">&#128269;</div>'
+    '<span style="font-weight:800;font-size:1.3rem;color:#0f172a;">Lens<span style="color:#6366f1;">Find</span></span>'
+    '</div>'
+)
+st.markdown(logo_html, unsafe_allow_html=True)
 
 tab_home, tab_catalog, tab_admin = st.tabs(["Home", "Catalog", "Admin"])
 
 # ----------------------------------------------------------------------
-# HOME TAB — hero + search
+# HOME TAB
 # ----------------------------------------------------------------------
 with tab_home:
-    st.markdown('<div style="text-align:center;margin-top:10px;">', unsafe_allow_html=True)
-    st.markdown('<span class="lf-badge">✨ Multimodal CLIP + FAISS visual search</span>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="lf-hero-title">Find products the way<br>you <span class="accent">see</span> them</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="lf-hero-sub">Drop an image, type a description, or blend both. '
-        'This engine ranks the closest matches from a 150+ product catalog in real time — '
-        'the same CLIP + FAISS logic that powers the full FastAPI + React app '
-        '(<a href="https://github.com/Vineet-Tripathi21/Visual-Search-Engine" target="_blank">source on GitHub</a>).</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown('</div>', unsafe_allow_html=True)
+    if not st.session_state.results and not st.session_state.is_searching:
+        st.markdown('<div style="text-align:center;margin-top:10px;">', unsafe_allow_html=True)
+        st.markdown('<span class="lf-badge">✨ Multimodal CLIP + FAISS visual search</span>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="lf-hero-title">Find products the way<br>you <span class="accent">see</span> them</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="lf-hero-sub">Drop an image, type a description, or blend both. '
+            'Our visual engine ranks the closest matches from the catalog in real time — '
+            'the same CLIP + FAISS logic that powers the full FastAPI + React app '
+            '(<a href="https://github.com/Vineet-Tripathi21/Visual-Search-Engine" target="_blank">source on GitHub</a>).</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown('</div>', unsafe_allow_html=True)
 
-    f1, f2, f3 = st.columns(3)
-    for col, icon, title, desc in [
-        (f1, "🖼️", "Drop an image", "Upload a photo of what you want."),
-        (f2, "🔤", "Add keywords", "Refine with text like 'white leather'."),
-        (f3, "🎚️", "Blend weights", "Tune image vs. text influence live."),
-    ]:
-        with col:
-            st.markdown(
-                f'<div class="lf-feature-card"><div class="lf-feature-icon">{icon}</div>'
-                f'<div class="lf-feature-title">{title}</div>'
-                f'<div class="lf-feature-desc">{desc}</div></div>',
-                unsafe_allow_html=True,
-            )
-
-    st.write("")
-
-    # --- Unified search bar: upload (popover) | text input | settings (popover) | search button ---
-    uploaded_image = None
-    image_weight = 0.7
-    top_k = 12
-    with st.container(key="search_bar"):
-        c_upload, c_text, c_settings, c_search = st.columns([0.7, 6, 0.7, 1.3], vertical_alignment="center")
-        with c_upload:
-            with st.popover("🖼️", use_container_width=False):
-                uploaded_image = st.file_uploader(
-                    "Upload a product image", type=["jpg", "jpeg", "png"], key="uploader"
+        f1, f2, f3 = st.columns(3)
+        for col, icon, title, desc in [
+            (f1, "🔍", "Drop an image", "Upload or drag a photo of what you want."),
+            (f2, "🪄", "Add keywords", "Refine with text like 'white leather'."),
+            (f3, "✨", "Blend weights", "Tune image vs. text influence live."),
+        ]:
+            with col:
+                st.markdown(
+                    f'<div class="lf-feature-card"><div class="lf-feature-icon">{icon}</div>'
+                    f'<div class="lf-feature-title">{title}</div>'
+                    f'<div class="lf-feature-desc">{desc}</div></div>',
+                    unsafe_allow_html=True,
                 )
-                if uploaded_image:
-                    st.image(uploaded_image, caption="Query image", width=140)
-        with c_text:
-            text_query = st.text_input(
-                "Describe it",
-                value=st.session_state.text_query,
-                placeholder="Describe it, or drop an image to find similar products…",
-                label_visibility="collapsed",
-            )
-        with c_settings:
-            with st.popover("⚙️", use_container_width=False):
-                image_weight = st.slider("Image vs. text weight", 0.0, 1.0, 0.7, 0.1)
-                top_k = st.slider("Number of results", 4, 20, 12)
-        with c_search:
-            run_search = st.button("🔎 Search", type="primary", use_container_width=True)
 
-    st.markdown(
-        "<div style='text-align:center;color:#9aa0a6;font-size:0.85rem;margin-top:10px;'>Try: "
-        + " · ".join(EXAMPLE_QUERIES) + "</div>",
-        unsafe_allow_html=True,
-    )
+    # ---- Results / skeleton area ----
+    if st.session_state.is_searching:
+        st.write("")
+        header_col1, header_col2 = st.columns([4, 1])
+        with header_col1:
+            st.subheader("Searching catalog…")
+        cols = st.columns(4)
+        for i in range(8):
+            with cols[i % 4]:
+                render_skeleton_card()
 
-    if run_search:
-        if not uploaded_image and not text_query.strip():
-            st.warning("Upload an image and/or enter a text description to search.")
+        # Do the actual search now, then rerun to show real results
+        uploaded_image = st.session_state.pending_uploaded
+        text_query = st.session_state.pending_text
+        start = time.time()
+        if uploaded_image and text_query.strip():
+            img_vec = encode_image(model, processor, Image.open(uploaded_image))
+            txt_vec = encode_text(model, processor, text_query)
+            query_vec = normalize(0.7 * img_vec + 0.3 * txt_vec)
+        elif uploaded_image:
+            query_vec = encode_image(model, processor, Image.open(uploaded_image))
         else:
-            start = time.time()
-            with st.spinner("Searching…"):
-                if uploaded_image and text_query.strip():
-                    img_vec = encode_image(model, processor, Image.open(uploaded_image))
-                    txt_vec = encode_text(model, processor, text_query)
-                    query_vec = normalize(image_weight * img_vec + (1 - image_weight) * txt_vec)
-                elif uploaded_image:
-                    query_vec = encode_image(model, processor, Image.open(uploaded_image))
-                else:
-                    query_vec = encode_text(model, processor, text_query)
+            query_vec = encode_text(model, processor, text_query)
+        results = search(index, query_vec, top_k=12)
+        st.session_state.results = results
+        st.session_state.search_time = time.time() - start
+        st.session_state.query_image_bytes = uploaded_image.getvalue() if uploaded_image else None
+        st.session_state.is_searching = False
+        st.rerun()
 
-                results = search(index, query_vec, top_k=top_k)
-
-            st.session_state.results = results
-            st.session_state.search_time = time.time() - start
-            st.session_state.query_image_bytes = uploaded_image.getvalue() if uploaded_image else None
-
-    if st.session_state.results is not None:
+    elif st.session_state.results is not None:
         results = st.session_state.results
+        header_col1, header_col2 = st.columns([4, 1])
+        with header_col1:
+            hc1, hc2 = st.columns([1, 6])
+            if st.session_state.query_image_bytes:
+                with hc1:
+                    st.image(st.session_state.query_image_bytes, width=48)
+                with hc2:
+                    st.subheader("Top matches")
+                    if st.session_state.text_query:
+                        st.caption(f'for "{st.session_state.text_query}"')
+            else:
+                st.subheader("Top matches")
+                if st.session_state.text_query:
+                    st.caption(f'for "{st.session_state.text_query}"')
+        with header_col2:
+            if st.button("✕ Clear", type="secondary", use_container_width=True):
+                st.session_state.results = None
+                st.session_state.query_image_bytes = None
+                st.session_state.text_query = ""
+                st.rerun()
+
         if not results:
-            st.info("No results found. Try a different image or description.")
+            st.markdown('<p style="text-align:center;color:#64748b;padding:60px 0;">No matches found. Try different keywords.</p>', unsafe_allow_html=True)
         else:
             scores = [s for _, s in results]
             relevances = relative_relevance(scores)
-
-            # Query vs. Best match comparison
-            best_product = catalog.get(results[0][0])
-            if best_product:
-                st.write("")
-                cmp1, cmp2 = st.columns(2)
-                with cmp1:
-                    st.markdown('<div class="lf-compare-box">', unsafe_allow_html=True)
-                    st.markdown('<div class="lf-compare-label">Your query</div>', unsafe_allow_html=True)
-                    if st.session_state.query_image_bytes:
-                        st.image(st.session_state.query_image_bytes, use_container_width=True)
-                    else:
-                        st.markdown(
-                            f'<div style="color:#6b7280;padding:40px 0;text-align:center;">'
-                            f'"{text_query}"</div>',
-                            unsafe_allow_html=True,
-                        )
-                    st.markdown('</div>', unsafe_allow_html=True)
-                with cmp2:
-                    st.markdown('<div class="lf-compare-box">', unsafe_allow_html=True)
-                    st.markdown('<div class="lf-compare-label">⇄ Best match</div>', unsafe_allow_html=True)
-                    img_bytes = fetch_image_bytes(best_product["image_url"])
-                    st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
-                    st.markdown(f"**{best_product['name']}**")
-                    st.caption(best_product.get("description", ""))
-                    st.markdown(f"**${best_product.get('price', 'N/A')}**")
-                    st.markdown('</div>', unsafe_allow_html=True)
-
-            st.write("")
-            meta1, meta2 = st.columns([3, 1])
-            with meta1:
-                st.subheader(f"{len(results)} results")
-            with meta2:
-                if st.session_state.search_time is not None:
-                    st.caption(f"Searched in {st.session_state.search_time:.2f}s")
-
             cols = st.columns(4)
             for i, ((product_id, _score), relevance) in enumerate(zip(results, relevances)):
                 product = catalog.get(product_id)
                 if not product:
                     continue
                 with cols[i % 4]:
-                    render_product_card(product, relevance)
+                    render_product_card(product, relevance, st.session_state.query_image_bytes, st.session_state.text_query)
 
-            st.caption(
-                "Match % is a relevance ranking within this result set, not a classification accuracy score."
+    # ---- Floating search bar (always visible) ----
+    with st.container(key="search_bar"):
+        c_upload, c_text, c_settings, c_search = st.columns([0.7, 6, 0.7, 1.3], vertical_alignment="center")
+        with c_upload:
+            with st.popover("🖼️"):
+                uploaded_image = st.file_uploader("Upload a product image", type=["jpg", "jpeg", "png"], key="uploader")
+                if uploaded_image:
+                    st.image(uploaded_image, caption="Query image", width=140)
+        with c_text:
+            text_query = st.text_input(
+                "Describe it", value=st.session_state.text_query,
+                placeholder="Describe it, or drop an image to find similar products…",
+                label_visibility="collapsed",
             )
+        with c_settings:
+            with st.popover("⚙️"):
+                image_weight = st.slider("Image vs. text weight", 0.0, 1.0, 0.7, 0.1)
+        with c_search:
+            run_search = st.button("🔎 Search", type="primary", use_container_width=True)
+
+    if run_search:
+        if not uploaded_image and not text_query.strip():
+            st.toast("Upload an image and/or enter a text description to search.", icon="⚠️")
+        else:
+            st.session_state.pending_uploaded = uploaded_image
+            st.session_state.pending_text = text_query
+            st.session_state.text_query = text_query
+            st.session_state.is_searching = True
+            st.rerun()
 
 # ----------------------------------------------------------------------
-# CATALOG TAB — browse with category pills
+# CATALOG TAB
 # ----------------------------------------------------------------------
 with tab_catalog:
     st.markdown("### Browse the catalog")
@@ -511,7 +443,6 @@ with tab_catalog:
         p for p in catalog.values()
         if st.session_state.category_filter == "All" or p.get("category") == st.session_state.category_filter
     ]
-
     st.write("")
     grid_cols = st.columns(4)
     for i, product in enumerate(filtered):
@@ -519,38 +450,24 @@ with tab_catalog:
             render_product_card(product)
 
 # ----------------------------------------------------------------------
-# ADMIN TAB — read-only catalog stats
-# (This demo has no database, so it's view-only rather than faking
-#  working edit/delete controls. The real admin dashboard with full
-#  CRUD lives in the FastAPI + React app — see GitHub.)
+# ADMIN TAB — read-only
 # ----------------------------------------------------------------------
 with tab_admin:
     st.markdown("### Catalog overview")
     st.caption("Read-only snapshot for this demo — full add/edit/delete tooling lives in the production app.")
-
     all_products = list(catalog.values())
     avg_price = sum(p.get("price", 0) for p in all_products) / len(all_products) if all_products else 0
-
     s1, s2, s3 = st.columns(3)
-    for col, value, label in [
-        (s1, len(all_products), "Total products"),
-        (s2, len(categories), "Categories"),
-        (s3, f"${avg_price:,.0f}", "Avg. price"),
-    ]:
+    for col, value, label in [(s1, len(all_products), "Total products"), (s2, len(categories), "Categories"), (s3, f"${avg_price:,.0f}", "Avg. price")]:
         with col:
             st.markdown(
                 f'<div class="lf-feature-card" style="text-align:left;">'
-                f'<div style="font-size:1.6rem;font-weight:800;color:#18181b;">{value}</div>'
-                f'<div style="color:#6b7280;font-size:0.9rem;">{label}</div></div>',
+                f'<div style="font-size:1.6rem;font-weight:800;color:#0f172a;">{value}</div>'
+                f'<div style="color:#64748b;font-size:0.9rem;">{label}</div></div>',
                 unsafe_allow_html=True,
             )
-
     st.write("")
     st.dataframe(
-        [
-            {"Product": p["name"], "Category": p.get("category", ""), "Price": f"${p.get('price', 0)}"}
-            for p in all_products
-        ],
-        use_container_width=True,
-        hide_index=True,
+        [{"Product": p["name"], "Category": p.get("category", ""), "Price": f"${p.get('price', 0)}"} for p in all_products],
+        use_container_width=True, hide_index=True,
     )
