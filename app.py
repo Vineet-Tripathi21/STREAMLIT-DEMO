@@ -215,7 +215,7 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
     with c1:
         st.markdown('<div class="lf-compare-label">Your query</div>', unsafe_allow_html=True)
         if query_image_bytes:
-            st.image(query_image_bytes, use_container_width=True)
+            st.image(query_image_bytes, width="stretch")
         elif query_text:
             st.markdown(
                 f'<div style="color:#64748b;padding:50px 10px;text-align:center;font-style:italic;">"{query_text}"</div>',
@@ -226,7 +226,7 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
     with c2:
         st.markdown('<div class="lf-compare-label">⇄ Best match</div>', unsafe_allow_html=True)
         img_bytes = fetch_image_bytes(product["image_url"])
-        st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
+        st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, width="stretch")
     st.markdown(f"**{product['category']}**")
     st.markdown(f"### {product['name']}")
     st.caption(product.get("description", ""))
@@ -239,7 +239,7 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
 def render_product_card(product, relevance=None, query_image_bytes=None, query_text="", key_prefix="view"):
     st.markdown('<div class="product-card">', unsafe_allow_html=True)
     img_bytes = fetch_image_bytes(product["image_url"])
-    st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
+    st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, width="stretch")
     st.markdown(
         f'<div class="product-card-body">'
         f'<div class="product-category">{product.get("category", "")}</div>'
@@ -250,7 +250,7 @@ def render_product_card(product, relevance=None, query_image_bytes=None, query_t
         + '</div></div>',
         unsafe_allow_html=True,
     )
-    if st.button("👁 View", key=f"{key_prefix}_{product['id']}", type="secondary", use_container_width=True):
+    if st.button("👁 View", key=f"{key_prefix}_{product['id']}", type="secondary", width="stretch"):
         quick_view_dialog(product, relevance, query_image_bytes, query_text)
 
 
@@ -372,7 +372,7 @@ with tab_home:
                 if st.session_state.text_query:
                     st.caption(f'for "{st.session_state.text_query}"')
         with header_col2:
-            if st.button("✕ Clear", type="secondary", use_container_width=True):
+            if st.button("✕ Clear", type="secondary", width="stretch"):
                 st.session_state.results = None
                 st.session_state.query_image_bytes = None
                 st.session_state.text_query = ""
@@ -409,7 +409,7 @@ with tab_home:
             with st.popover("⚙️"):
                 image_weight = st.slider("Image vs. text weight", 0.0, 1.0, 0.7, 0.1)
         with c_search:
-            run_search = st.button("🔎 Search", type="primary", use_container_width=True)
+            run_search = st.button("🔎 Search", type="primary", width="stretch")
 
     if run_search:
         if not uploaded_image and not text_query.strip():
@@ -469,5 +469,5 @@ with tab_admin:
     st.write("")
     st.dataframe(
         [{"Product": p["name"], "Category": p.get("category", ""), "Price": f"${p.get('price', 0)}"} for p in all_products],
-        use_container_width=True, hide_index=True,
+        width="stretch", hide_index=True,
     )
