@@ -236,7 +236,7 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
         st.progress(min(max(relevance / 100, 0.0), 1.0))
 
 
-def render_product_card(product, relevance=None, query_image_bytes=None, query_text=""):
+def render_product_card(product, relevance=None, query_image_bytes=None, query_text="", key_prefix="view"):
     st.markdown('<div class="product-card">', unsafe_allow_html=True)
     img_bytes = fetch_image_bytes(product["image_url"])
     st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, use_container_width=True)
@@ -250,7 +250,7 @@ def render_product_card(product, relevance=None, query_image_bytes=None, query_t
         + '</div></div>',
         unsafe_allow_html=True,
     )
-    if st.button("👁 View", key=f"view_{product['id']}", type="secondary", use_container_width=True):
+    if st.button("👁 View", key=f"{key_prefix}_{product['id']}", type="secondary", use_container_width=True):
         quick_view_dialog(product, relevance, query_image_bytes, query_text)
 
 
@@ -389,7 +389,7 @@ with tab_home:
                 if not product:
                     continue
                 with cols[i % 4]:
-                    render_product_card(product, relevance, st.session_state.query_image_bytes, st.session_state.text_query)
+                    render_product_card(product, relevance, st.session_state.query_image_bytes, st.session_state.text_query, key_prefix="home")
 
     # ---- Floating search bar (always visible) ----
     with st.container(key="search_bar"):
@@ -447,7 +447,7 @@ with tab_catalog:
     grid_cols = st.columns(4)
     for i, product in enumerate(filtered):
         with grid_cols[i % 4]:
-            render_product_card(product)
+            render_product_card(product, key_prefix="catalog")
 
 # ----------------------------------------------------------------------
 # ADMIN TAB — read-only
