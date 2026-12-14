@@ -16,7 +16,8 @@ import requests
 import streamlit as st
 import torch
 from PIL import Image
-from transformers import CLIPModel, CLIPProcessor
+import open_clip
+from peft import PeftModel
 
 st.set_page_config(page_title="LensFind — Visual Product Search", page_icon="🔎", layout="wide")
 
@@ -141,7 +142,10 @@ div.st-key-search_controls {
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-CLIP_MODEL_NAME = "openai/clip-vit-base-patch32"
+CLIP_MODEL_NAME = "ViT-B-32-quickgelu"  # openai weights need QuickGELU; plain "ViT-B-32" drifts on open_clip >= 2.2x
+CLIP_PRETRAINED = "openai"
+# Same LoRA adapter that built catalog.index; queries must use it too or they drift from the index.
+LORA_DIR = os.path.join(os.path.dirname(__file__), "clip_lora_finetuned")
 CATALOG_PATH = os.path.join(os.path.dirname(__file__), "catalog.json")
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "catalog.index")
 PLACEHOLDER_IMG = "https://placehold.co/400x500/f8f7fd/6366f1?text=No+Image"
@@ -150,15 +154,15 @@ EXAMPLE_QUERIES = ["red leather handbag", "minimalist table lamp", "black wayfar
 
 @st.cache_resource(show_spinner="Loading model…")
 def load_clip():
-    model = CLIPModel.from_pretrained(CLIP_MODEL_NAME)
-    processor = CLIPProcessor.from_pretrained(CLIP_MODEL_NAME)
+    model, _, preprocess = open_clip.create_model_and_transforms(CLIP_MODEL_NAME, pretrained=CLIP_PRETRAINED)
+    model = PeftModel.from_pretrained(model, LORA_DIR)
     model.eval()
-    return model, processor
+    return model, (preprocess, open_clip.get_tokenizer(CLIP_MODEL_NAME))
 
 
 @st.cache_resource(show_spinner="Loading product catalog…")
 def load_catalog_and_index():
-    with open(CATALOG_PATH, "r") as f:
+    with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = {p["id"]: p for p in json.load(f)}
     index = faiss.read_index(INDEX_PATH)
     return catalog, index
@@ -181,16 +185,16 @@ def normalize(vec):
 
 
 def encode_image(model, processor, image):
-    inputs = processor(images=image.convert("RGB"), return_tensors="pt")
+    preprocess, _ = processor
     with torch.no_grad():
-        features = model.get_image_features(**inputs)
+        features = model.encode_image(preprocess(image.convert("RGB")).unsqueeze(0))
     return normalize(features.numpy().flatten())
 
 
 def encode_text(model, processor, text):
-    inputs = processor(text=[text], return_tensors="pt", padding=True, truncation=True)
+    _, tokenizer = processor
     with torch.no_grad():
-        features = model.get_text_features(**inputs)
+        features = model.encode_text(tokenizer([text]))
     return normalize(features.numpy().flatten())
 
 
