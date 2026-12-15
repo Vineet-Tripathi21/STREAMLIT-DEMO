@@ -35,7 +35,7 @@ CUSTOM_CSS = """
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 [data-testid="stSidebar"] { display: none; }
-[data-testid="stAppViewContainer"] > .main { padding-bottom: 140px; }
+[data-testid="stMainBlockContainer"] { padding-top: 6rem; padding-bottom: 140px; }
 
 h1, h2, h3 { color: var(--text-primary) !important; }
 
@@ -111,15 +111,14 @@ div.st-key-search_controls {
 }
 
 /* Product cards */
-.product-card {
-    background: white; border: 1px solid var(--border-light); border-radius: 16px;
-    overflow: hidden; margin-bottom: 18px; transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-.product-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(15,23,42,0.10); }
-.product-card img { border-radius: 0 !important; aspect-ratio: 4/5; object-fit: cover; }
+[class*="st-key-card_"] { background: white; border-radius: 16px !important; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+[class*="st-key-card_"]:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(15,23,42,0.10); }
+[class*="st-key-card_"] img { border-radius: 12px !important; aspect-ratio: 4/5; object-fit: cover; }
 .product-card-body { padding: 14px 16px 16px 16px; }
 .product-category { text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; }
-.product-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; margin: 3px 0 4px 0; }
+.product-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; margin: 3px 0 4px 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+div.st-key-search_bar button[kind="primary"] { padding: 8px 12px !important; white-space: nowrap; }
 .product-desc { color: var(--text-secondary); font-size: 0.83rem; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .product-price { font-weight: 700; color: var(--text-primary); font-size: 1.05rem; }
 .relevance-bar-track { width: 100%; height: 5px; background: #f1f5f9; border-radius: 3px; margin-top: 8px; overflow: hidden; }
@@ -223,27 +222,27 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
     st.markdown(f"**{product['category']}**")
     st.markdown(f"### {product['name']}")
     st.caption(product.get("description", ""))
-    st.markdown(f"### ${product.get('price', 'N/A')}")
+    st.markdown(f"### ${product.get('price', 0):,.2f}")
     if relevance is not None:
         st.caption(f"Similarity confidence: {relevance:.0f}%")
         st.progress(min(max(relevance / 100, 0.0), 1.0))
 
 
 def render_product_card(product, relevance=None, query_image_bytes=None, query_text="", key_prefix="view"):
-    st.markdown('<div class="product-card">', unsafe_allow_html=True)
+    card = st.container(border=True, key=f"card_{key_prefix}_{product['id']}")  # an unclosed <div> here rendered as a stray line
     # The browser loads the URL; fetching server-side blocked the page on 5k images.
-    st.image(product.get("image_url") or PLACEHOLDER_IMG, width="stretch")
-    st.markdown(
+    card.image(product.get("image_url") or PLACEHOLDER_IMG, width="stretch")
+    card.markdown(
         f'<div class="product-card-body">'
         f'<div class="product-category">{product.get("category", "")}</div>'
         f'<div class="product-name">{product["name"]}</div>'
         f'<div class="product-desc">{product.get("description", "")}</div>'
-        f'<div class="product-price">${product.get("price", "N/A")}</div>'
+        f'<div class="product-price">${product.get("price", 0):,.2f}</div>'
         + (f'<div class="relevance-bar-track"><div class="relevance-bar-fill" style="width:{relevance:.0f}%;"></div></div>' if relevance is not None else '')
-        + '</div></div>',
+        + '</div>',
         unsafe_allow_html=True,
     )
-    if st.button("👁 View", key=f"{key_prefix}_{product['id']}", type="secondary", width="stretch"):
+    if card.button("👁 View", key=f"{key_prefix}_{product['id']}", type="secondary", width="stretch"):
         quick_view_dialog(product, relevance, query_image_bytes, query_text)
 
 
@@ -387,7 +386,7 @@ with tab_home:
 
     # ---- Floating search bar (always visible) ----
     with st.container(key="search_bar"):
-        c_upload, c_text, c_settings, c_search = st.columns([0.7, 6, 0.7, 1.3], vertical_alignment="center")
+        c_upload, c_text, c_settings, c_search = st.columns([0.7, 5, 0.7, 1.8], vertical_alignment="center")
         with c_upload:
             with st.popover("🖼️"):
                 uploaded_image = st.file_uploader("Upload a product image", type=["jpg", "jpeg", "png"], key="uploader")
@@ -422,22 +421,15 @@ with tab_catalog:
     st.markdown("### Browse the catalog")
     st.caption("Explore every product available for visual matching.")
 
-    pill_cols = st.columns(len(categories) + 1)
-    with pill_cols[0]:
-        if st.button("All", key="cat_all", type="primary" if st.session_state.category_filter == "All" else "secondary"):
-            st.session_state.category_filter = "All"
-            st.session_state.catalog_limit = CATALOG_PAGE
-            st.rerun()
-    for i, cat in enumerate(categories):
-        with pill_cols[i + 1]:
-            if st.button(cat, key=f"cat_{cat}", type="primary" if st.session_state.category_filter == cat else "secondary"):
-                st.session_state.category_filter = cat
-                st.session_state.catalog_limit = CATALOG_PAGE
-                st.rerun()
+    st.pills(
+        "Category", ["All"] + categories, key="category_filter", label_visibility="collapsed",
+        on_change=lambda: st.session_state.update(catalog_limit=CATALOG_PAGE),
+    )
+    selected = st.session_state.category_filter or "All"  # deselecting a pill gives None
 
     filtered = [
         p for p in catalog.values()
-        if st.session_state.category_filter == "All" or p.get("category") == st.session_state.category_filter
+        if selected == "All" or p.get("category") == selected
     ]
     st.write("")
     grid_cols = st.columns(4)
