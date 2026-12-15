@@ -160,7 +160,7 @@ def load_clip():
 
 
 @st.cache_resource(show_spinner="Loading product catalog…")
-def load_catalog_and_index():
+def load_catalog_and_index(data_version):  # data_version: reload when the data files change, not just the code
     with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = {p["id"]: p for p in json.load(f)}
     for p in catalog.values():
@@ -300,7 +300,7 @@ for key, default in [("results", None), ("search_time", None), ("text_query", ""
         st.session_state[key] = default
 
 model, processor = load_clip()
-catalog, index = load_catalog_and_index()
+catalog, index = load_catalog_and_index(os.path.getmtime(CATALOG_PATH) + os.path.getmtime(INDEX_PATH))
 categories = sorted({p.get("category", "") for p in catalog.values() if p.get("category")})
 
 # ----------------------------------------------------------------------
