@@ -8,6 +8,7 @@ loading, hover-lift product cards, and a Quick View comparison modal.
 
 import json
 import os
+import re
 import time
 
 import faiss
@@ -148,7 +149,6 @@ CATALOG_PATH = os.path.join(os.path.dirname(__file__), "catalog.json")
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "catalog.index")
 PLACEHOLDER_IMG = "https://placehold.co/400x500/f8f7fd/6366f1?text=No+Image"
 CATALOG_PAGE = 48  # cards per "Load more"; every tab renders on each rerun, so never draw all 5k
-EXAMPLE_QUERIES = ["red leather handbag", "minimalist table lamp", "black wayfarer sunglasses", "leather backpack"]
 
 
 @st.cache_resource(show_spinner="Loading model…")
@@ -163,6 +163,8 @@ def load_clip():
 def load_catalog_and_index():
     with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = {p["id"]: p for p in json.load(f)}
+    for p in catalog.values():
+        p["_name_words"], p["_cat_words"] = words(p["name"]), words(p.get("category", ""))
     index = faiss.read_index(INDEX_PATH)
     return catalog, index
 
@@ -187,10 +189,41 @@ def encode_text(model, processor, text):
     return normalize(features.numpy().flatten())
 
 
-def search(index, query_vector, top_k=12):
+def stem(word):
+    """Lightweight plural stemming (same as the backend): watches -> watch."""
+    if word.endswith("ies") and len(word) > 5:
+        return word[:-3] + "y"
+    if word.endswith("es") and len(word) > 4:
+        return word[:-2]
+    if word.endswith("s") and not word.endswith("ss") and len(word) > 3:
+        return word[:-1]
+    return word
+
+
+def words(text):
+    return {stem(w) for w in re.findall(r"[a-z0-9]+", (text or "").lower())}
+
+
+def search(index, catalog, query_vector, text="", top_k=12, margin=0.10):
+    """CLIP score plus the backend's keyword boosts; drop results far below the best."""
     query_vector = np.ascontiguousarray(query_vector.reshape(1, -1), dtype=np.float32)
-    scores, ids = index.search(query_vector, min(top_k, index.ntotal))
-    return [(int(pid), float(score)) for pid, score in zip(ids[0], scores[0]) if pid != -1]
+    scores, ids = index.search(query_vector, index.ntotal)  # flat index: scoring all ~19k is cheap
+    q = words(text)
+    ranked = []
+    for pid, score in zip(ids[0], scores[0]):
+        product = catalog.get(int(pid))
+        if pid == -1 or product is None:
+            continue
+        if q:
+            if text.strip().lower() == product.get("category", "").lower():
+                score += 0.30
+            score += 0.25 * len(q & product["_cat_words"]) / len(q) + 0.15 * len(q & product["_name_words"]) / len(q)
+        ranked.append((int(pid), float(score)))
+    ranked.sort(key=lambda r: -r[1])
+    if not ranked:
+        return []
+    # A small catalog may hold only a few true matches; don't pad the grid with noise.
+    return [r for r in ranked[:top_k] if r[1] >= ranked[0][1] - margin]
 
 
 def relative_relevance(scores):
@@ -341,7 +374,7 @@ with tab_home:
             query_vec = encode_image(model, processor, Image.open(uploaded_image))
         else:
             query_vec = encode_text(model, processor, text_query)
-        results = search(index, query_vec, top_k=12)
+        results = search(index, catalog, query_vec, text_query, top_k=12)
         st.session_state.results = results
         st.session_state.search_time = time.time() - start
         st.session_state.query_image_bytes = uploaded_image.getvalue() if uploaded_image else None
