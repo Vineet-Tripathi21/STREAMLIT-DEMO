@@ -17,7 +17,7 @@ Search 26,530 Amazon products across 40 categories by image, by text, or both. T
 pip install -r requirements.txt
 streamlit run app.py
 ```
-The first run downloads the CLIP weights (~600 MB). The app needs about 1.3 GB of RAM.
+The first run downloads the CLIP weights (~600 MB). The app uses about 1.1 GB of RAM, briefly peaking at about 1.6 GB while the model loads. That is close to Streamlit Community Cloud's free limit: if the app shows "over its resource limits", reboot it from **Manage app → Reboot app**.
 
 ## Update the catalog
 
