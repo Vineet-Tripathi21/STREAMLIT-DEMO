@@ -114,7 +114,7 @@ div.st-key-search_controls {
 /* Product cards */
 [class*="st-key-card_"] { background: white; border-radius: 16px !important; transition: box-shadow 0.25s ease, transform 0.25s ease; }
 [class*="st-key-card_"]:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(15,23,42,0.10); }
-[class*="st-key-card_"] img { border-radius: 12px !important; aspect-ratio: 4/5; object-fit: cover; }
+[class*="st-key-card_"] img { border-radius: 12px !important; aspect-ratio: 1/1; object-fit: contain; background: white; padding: 6px; }
 .product-card-body { padding: 14px 16px 16px 16px; }
 .product-category { text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; color: #94a3b8; }
 .product-name { font-weight: 700; color: var(--text-primary); font-size: 1rem; margin: 3px 0 4px 0;
@@ -127,7 +127,7 @@ div.st-key-search_bar button[kind="primary"] { padding: 8px 12px !important; whi
 
 /* Skeleton */
 .skeleton-card { background: white; border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
-.skeleton-img { aspect-ratio: 4/5; background: #e2e8f0; animation: pulse 1.4s ease-in-out infinite; }
+.skeleton-img { aspect-ratio: 1/1; background: #e2e8f0; animation: pulse 1.4s ease-in-out infinite; }
 .skeleton-line { height: 12px; background: #e2e8f0; border-radius: 6px; margin: 10px 14px; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
 
