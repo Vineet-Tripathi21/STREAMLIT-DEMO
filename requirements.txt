@@ -6,4 +6,3 @@ peft>=0.8,<1
 faiss-cpu>=1.7,<2
 Pillow>=10.3
 numpy>=1.26,<3
-requests>=2.31,<3

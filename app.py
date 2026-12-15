@@ -12,7 +12,6 @@ import time
 
 import faiss
 import numpy as np
-import requests
 import streamlit as st
 import torch
 from PIL import Image
@@ -149,6 +148,7 @@ LORA_DIR = os.path.join(os.path.dirname(__file__), "clip_lora_finetuned")
 CATALOG_PATH = os.path.join(os.path.dirname(__file__), "catalog.json")
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "catalog.index")
 PLACEHOLDER_IMG = "https://placehold.co/400x500/f8f7fd/6366f1?text=No+Image"
+CATALOG_PAGE = 48  # cards per "Load more"; every tab renders on each rerun, so never draw all 5k
 EXAMPLE_QUERIES = ["red leather handbag", "minimalist table lamp", "black wayfarer sunglasses", "leather backpack"]
 
 
@@ -166,16 +166,6 @@ def load_catalog_and_index():
         catalog = {p["id"]: p for p in json.load(f)}
     index = faiss.read_index(INDEX_PATH)
     return catalog, index
-
-
-@st.cache_data(show_spinner=False, ttl=3600)
-def fetch_image_bytes(url: str):
-    try:
-        resp = requests.get(url, timeout=5)
-        resp.raise_for_status()
-        return resp.content
-    except Exception:
-        return None
 
 
 def normalize(vec):
@@ -229,8 +219,7 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
             st.markdown('<div style="color:#94a3b8;padding:50px 10px;text-align:center;">Text-only search</div>', unsafe_allow_html=True)
     with c2:
         st.markdown('<div class="lf-compare-label">⇄ Best match</div>', unsafe_allow_html=True)
-        img_bytes = fetch_image_bytes(product["image_url"])
-        st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, width="stretch")
+        st.image(product.get("image_url") or PLACEHOLDER_IMG, width="stretch")
     st.markdown(f"**{product['category']}**")
     st.markdown(f"### {product['name']}")
     st.caption(product.get("description", ""))
@@ -242,8 +231,8 @@ def quick_view_dialog(product, relevance, query_image_bytes, query_text):
 
 def render_product_card(product, relevance=None, query_image_bytes=None, query_text="", key_prefix="view"):
     st.markdown('<div class="product-card">', unsafe_allow_html=True)
-    img_bytes = fetch_image_bytes(product["image_url"])
-    st.image(img_bytes if img_bytes else PLACEHOLDER_IMG, width="stretch")
+    # The browser loads the URL; fetching server-side blocked the page on 5k images.
+    st.image(product.get("image_url") or PLACEHOLDER_IMG, width="stretch")
     st.markdown(
         f'<div class="product-card-body">'
         f'<div class="product-category">{product.get("category", "")}</div>'
@@ -273,7 +262,8 @@ def render_skeleton_card():
 # ----------------------------------------------------------------------
 for key, default in [("results", None), ("search_time", None), ("text_query", ""),
                       ("category_filter", "All"), ("query_image_bytes", None),
-                      ("is_searching", False), ("pending_uploaded", None), ("pending_text", "")]:
+                      ("is_searching", False), ("pending_uploaded", None), ("pending_text", ""),
+                      ("catalog_limit", CATALOG_PAGE)]:
     if key not in st.session_state:
         st.session_state[key] = default
 
@@ -436,11 +426,13 @@ with tab_catalog:
     with pill_cols[0]:
         if st.button("All", key="cat_all", type="primary" if st.session_state.category_filter == "All" else "secondary"):
             st.session_state.category_filter = "All"
+            st.session_state.catalog_limit = CATALOG_PAGE
             st.rerun()
     for i, cat in enumerate(categories):
         with pill_cols[i + 1]:
             if st.button(cat, key=f"cat_{cat}", type="primary" if st.session_state.category_filter == cat else "secondary"):
                 st.session_state.category_filter = cat
+                st.session_state.catalog_limit = CATALOG_PAGE
                 st.rerun()
 
     filtered = [
@@ -449,9 +441,13 @@ with tab_catalog:
     ]
     st.write("")
     grid_cols = st.columns(4)
-    for i, product in enumerate(filtered):
+    for i, product in enumerate(filtered[:st.session_state.catalog_limit]):
         with grid_cols[i % 4]:
             render_product_card(product, key_prefix="catalog")
+    st.caption(f"Showing {min(st.session_state.catalog_limit, len(filtered))} of {len(filtered)} products")
+    if st.session_state.catalog_limit < len(filtered) and st.button("Load more", key="catalog_more"):
+        st.session_state.catalog_limit += CATALOG_PAGE
+        st.rerun()
 
 # ----------------------------------------------------------------------
 # ADMIN TAB — read-only
