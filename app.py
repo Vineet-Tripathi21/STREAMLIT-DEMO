@@ -159,7 +159,7 @@ def load_clip():
     return model, (preprocess, open_clip.get_tokenizer(CLIP_MODEL_NAME))
 
 
-@st.cache_resource(show_spinner="Loading product catalog…")
+@st.cache_resource(show_spinner="Loading product catalog…", max_entries=1)  # drop the old catalog when the data changes
 def load_catalog_and_index(data_version):  # data_version: reload when the data files change, not just the code
     with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = {p["id"]: p for p in json.load(f)}
